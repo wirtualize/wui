@@ -50,6 +50,9 @@ const features: { icon: IconName; title: string; description: string }[] = [
 
 export default MarketingDesktop
 export function Home() {
+  React.useEffect(() => {
+    document.title = "Wirtualize WUI — Desktop-grade React interfaces"
+  }, [])
   return (
     <div className="overflow-hidden">
       <section className="relative">

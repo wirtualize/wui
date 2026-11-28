@@ -70,8 +70,8 @@ but not enabled.
 | `tsc --noEmit` | pass |
 | `validate:tokens` | pass (88 contrast pairs, DESIGN.md parity) |
 | `validate:design` | pass (82 source files) |
-| Vitest | pass (217 tests, 15 files) |
-| Playwright (chromium) | pass (23 checks incl. axe + keyboard) |
+| Vitest | pass (218 tests, 15 files) |
+| Playwright (chromium) | pass (28 checks incl. axe on every page and visual baselines) |
 | `pnpm build` | pass (packages + registry + docs) |
 | Registry consumer install | verified locally for `button` and `file-browser` |
 | GitHub Pages | blocked (private repo) — workflow ready |

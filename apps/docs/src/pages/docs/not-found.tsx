@@ -1,7 +1,11 @@
+import * as React from "react"
 import { Link } from "react-router-dom"
 import { Badge, Button, Icon } from "@wirtualize/wui"
 
 export default function NotFoundPage() {
+  React.useEffect(() => {
+    document.title = "Page not found — Wirtualize WUI"
+  }, [])
   return (
     <div className="flex flex-col items-center gap-4 py-16 text-center">
       <span className="grid size-16 place-items-center rounded-full bg-surface-container text-on-surface-variant">

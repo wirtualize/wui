@@ -19,6 +19,7 @@ A change is not acceptable unless it passes:
 | `pnpm build:tokens` | Regenerate CSS/TS tokens from DTCG |
 | `pnpm validate:tokens` | DTCG structure, `DESIGN.md` parity, 88 contrast checks |
 | `pnpm validate:design` | Raw colors, arbitrary palette utilities, off-grid spacing, `transition-all` |
+| `pnpm lint` | ESLint 10 + typescript-eslint, React hooks correctness rules |
 | `pnpm typecheck` | Strict TypeScript across packages and docs |
 | `pnpm test` | Vitest unit/component tests |
 | `pnpm test:e2e` | Playwright: browser smoke, keyboard, axe, screenshots |

@@ -481,6 +481,8 @@ export function TaskSwitcher() {
   const [open, setOpen] = React.useState(false)
   const [activeIndex, setActiveIndex] = React.useState(0)
   const containerRef = React.useRef<HTMLDivElement>(null)
+  const returnFocusRef = React.useRef<HTMLElement | null>(null)
+  const wasOpen = React.useRef(false)
 
   const windows = React.useMemo<TaskSwitcherWindow[]>(
     () =>
@@ -502,20 +504,29 @@ export function TaskSwitcher() {
     const listener = (event: Event) => {
       const detail = (event as CustomEvent<{ open?: boolean }>).detail
       const next = detail?.open ?? !open
-      setOpen(next)
       if (next) {
+        returnFocusRef.current =
+          document.activeElement instanceof HTMLElement ? document.activeElement : null
         const index = windows.findIndex((window) => window.focused)
         setActiveIndex(index >= 0 ? index : 0)
       }
+      setOpen(next)
     }
     window.addEventListener("wui:task-switcher", listener)
     return () => window.removeEventListener("wui:task-switcher", listener)
   }, [open, windows])
 
   React.useEffect(() => {
+    const previouslyOpen = wasOpen.current
+    wasOpen.current = open
     if (open) {
       const timer = window.setTimeout(() => containerRef.current?.focus(), 0)
       return () => window.clearTimeout(timer)
+    }
+    if (previouslyOpen) {
+      const target = returnFocusRef.current
+      if (target?.isConnected) target.focus({ preventScroll: true })
+      else document.querySelector<HTMLElement>('[data-slot="desktop"]')?.focus({ preventScroll: true })
     }
   }, [open])
 

@@ -18,6 +18,9 @@ const SESSION_KEYS = ["wui-playground:session", "wui-playground:appearance"]
 export default function PlaygroundPage() {
   const { appearance, setAppearance, toggleTheme } = useDocsAppearance()
   const [sessionKey, setSessionKey] = React.useState(0)
+  React.useEffect(() => {
+    document.title = "Playground — Wirtualize WUI"
+  }, [])
 
   const reset = () => {
     for (const key of SESSION_KEYS) {

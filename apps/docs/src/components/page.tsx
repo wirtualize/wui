@@ -19,6 +19,9 @@ export function PageHeader({
   actions,
   className,
 }: PageHeaderProps) {
+  React.useEffect(() => {
+    document.title = `${title} — Wirtualize WUI`
+  }, [title])
   return (
     <header className={cn("flex flex-col gap-3 pb-6 pt-2", className)}>
       {eyebrow ? (

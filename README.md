@@ -17,7 +17,11 @@ Tailwind and W3C design tokens, with full shadcn/ui interoperability.
 - **No host lock-in** — WUI is independent of Webtop, WebMachine and wland.
   Every operating-system surface is supplied by the host.
 
-> Status: pre-release. Stable APIs are marked in the documentation; the npm
+![WUI reference desktop](artifacts/reference/dark-comfortable-rich.png)
+
+> Status: pre-release. The documentation site is prepared for
+> [wirtualize.github.io/wui](https://wirtualize.github.io/wui/) but GitHub Pages
+> is not enabled for this private repository yet; see `STATUS.md`. Stable APIs are marked in the documentation; the npm
 > namespace and Pages deployment are pending owner verification.
 
 ## Quick start
