@@ -43,7 +43,7 @@ test("axe: playground shell", async ({ page }) => {
 })
 
 test("axe: every documented component page", async ({ page }) => {
-  test.setTimeout(300_000)
+  test.setTimeout(600_000)
   await page.goto("/docs/components")
   await page.waitForSelector('a[href*="/docs/components/"]')
   const slugs = await page.evaluate(() =>

@@ -22,7 +22,7 @@ export default defineConfig({
   webServer: process.env.WUI_BASE_URL
     ? undefined
     : {
-        command: "pnpm --filter @wirtualize/docs dev --host 127.0.0.1 --port 4317",
+        command: "pnpm --filter @wirtualize/docs exec vite --host 127.0.0.1 --port 4317 --bypass-lock",
         url: "http://127.0.0.1:4317",
         reuseExistingServer: !process.env.CI,
         timeout: 120_000,

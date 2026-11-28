@@ -225,7 +225,8 @@ pnpm dlx shadcn@latest add https://wirtualize.github.io/wui/r/button.json`}
           <code>https://wirtualize.github.io/wui/r/</code> is the intended registry base. The
           repository is private and GitHub Pages access is blocked until the owner makes the
           repository public or enables private Pages. The site is not live. Local registry
-          generation exists, but clean-consumer installation is still on the roadmap.
+          generation and clean-consumer installation are verified for <code>button</code> and the
+          composite <code>file-browser</code> item; see STATUS.md.
         </p>
       </Callout>
       <div className="docs-prose">

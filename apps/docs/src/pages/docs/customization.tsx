@@ -604,8 +604,9 @@ pnpm build            # production packages, registry and docs`}
       <Callout tone="info" title="What is verified today">
         <p>
           Registry generation exists and the static assets are produced from source. A clean-consumer
-          <code> shadcn add</code> install has not been verified, because the hosted registry is not
-          deployed. Do not describe the registry as usable until that check is recorded in{" "}
+          <code> shadcn add</code> install has been verified locally for <code>button</code> and the
+          composite <code>file-browser</code> item, including TypeScript checks. The hosted URL is still
+          pending GitHub Pages deployment; see{" "}
           <a href={`${REPO_URL}/blob/main/STATUS.md`} target="_blank" rel="noreferrer">
             STATUS.md
           </a>

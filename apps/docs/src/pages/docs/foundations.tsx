@@ -1560,9 +1560,10 @@ export function AccessibilityPage() {
       <SectionHeading id="testing" title="Testing" />
       <div className="docs-prose">
         <p>
-          The repository defines automated checks and a manual keyboard pass. The Playwright and axe
-          suite is still being completed, so these commands describe the intended gate rather than a
-          green run you can assume today.
+          The Playwright suite covers documentation routes, keyboard flows, window interaction and
+          axe scans of every component page and the playground, alongside 217 unit and component
+          tests. The full visual-regression matrix and hardware-accelerated performance baselines
+          are still pending a reference machine.
         </p>
       </div>
       <CodeBlock

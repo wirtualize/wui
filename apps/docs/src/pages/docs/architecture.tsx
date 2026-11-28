@@ -377,9 +377,10 @@ unsubscribe()`}
       </div>
       <Callout tone="warning" title="What is not yet true">
         <p>
-          No npm release exists. GitHub Pages is not deployed. The Playwright suite and the full
-          visual-regression matrix are still being completed, and no hardware-accelerated performance
-          claim has been measured.{" "}
+          No npm release exists and GitHub Pages is not deployed. The Playwright and axe suite passes,
+          including every component page and the playground; the full visual-regression matrix and
+          hardware-accelerated performance baselines are still being completed. Provisional
+          software-rendered interaction measurements live in <code>bench/</code>.{" "}
           <a href={`${REPO_URL}/blob/main/STATUS.md`} target="_blank" rel="noreferrer">
             STATUS.md
           </a>{" "}
