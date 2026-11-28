@@ -37,6 +37,7 @@ to GitHub Pages. Nothing is published to npm.
 - Tests: 218 unit/component tests (Vitest) passing; 28 Playwright checks passing
   including axe-core on five docs surfaces and the playground, keyboard-only
   flows, window drag, dock, workspaces, control center and task switcher.
+- Live registry: `shadcn add https://wirtualize.github.io/wui/r/button.json` verified in a fresh consumer with TypeScript checks.
 - Registry: shadcn-compatible manifests generated to `apps/docs/public/r/`;
   installation verified in a clean consumer (`shadcn add` of `button` and the
   composite `file-browser` item) with TypeScript checks passing.
@@ -44,7 +45,8 @@ to GitHub Pages. Nothing is published to npm.
   Light/Dark × Comfortable/Compact/Touch × Rich/Balanced/Performance subsets.
 - GitHub Pages enabled (source: GitHub Actions), deployed from `main`; the site,
   playground, registry and direct-route shells are live at
-  https://wirtualize.github.io/wui/.
+  https://wirtualize.github.io/wui/ and verified in a real browser. Direct routes
+  redirect to their trailing-slash shell and return 200.
 - 87 static route shells emitted at build time so direct navigation returns 200
   instead of relying on a 404 fallback.
 - Interaction benchmarks run against the production build (software rendering):
@@ -73,8 +75,8 @@ to GitHub Pages. Nothing is published to npm.
 | Vitest | pass (218 tests, 15 files) |
 | Playwright (chromium) | pass (28 checks incl. axe on every page and visual baselines) |
 | `pnpm build` | pass (packages + registry + docs) |
-| Registry consumer install | verified locally for `button` and `file-browser` |
-| GitHub Pages | live at https://wirtualize.github.io/wui/ (root, direct routes, registry) |
+| Registry consumer install | verified locally for `button` and `file-browser`; live `button` install re-verified from https://wirtualize.github.io/wui/r/button.json |
+| GitHub Pages | live at https://wirtualize.github.io/wui/ (root, direct routes 200, playground, registry) |
 
 ## Immediate next tasks
 
