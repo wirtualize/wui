@@ -5,9 +5,9 @@ Updated: 2026-11-28 (late)
 ## Current state
 
 Foundation, component library, desktop runtime, documentation site and playground are
-implemented and validated locally. The production build is code-split and clean.
-All automated suites pass. Nothing is published to npm; GitHub Pages is prepared
-but not enabled.
+implemented and validated. The production build is code-split and clean. All
+automated suites pass, and the documentation, playground and registry are deployed
+to GitHub Pages. Nothing is published to npm.
 
 ## Completed
 
@@ -42,6 +42,11 @@ but not enabled.
   composite `file-browser` item) with TypeScript checks passing.
 - Provisional canonical screenshots captured across
   Light/Dark × Comfortable/Compact/Touch × Rich/Balanced/Performance subsets.
+- GitHub Pages enabled (source: GitHub Actions), deployed from `main`; the site,
+  playground, registry and direct-route shells are live at
+  https://wirtualize.github.io/wui/.
+- 87 static route shells emitted at build time so direct navigation returns 200
+  instead of relying on a 404 fallback.
 - Interaction benchmarks run against the production build (software rendering):
   1-window p95 16.8 ms, 5-window p95 33.3 ms (Rich) / 16.8 ms (Performance),
   20-window p95 50 ms, launcher median 32.7 ms / p95 67.5 ms (Rich). Recorded as
@@ -49,18 +54,12 @@ but not enabled.
 
 ## Blockers / owner actions
 
-1. **Private repository Pages.** `wirtualize/wui` is private. `gh api repos/wirtualize/wui/pages`
-   returns 404 and Pages for private repositories requires an eligible plan. The
-   `deploy.yml` workflow is prepared (`configure-pages` + `deploy-pages`). Owner
-   must either make the repository public or enable private Pages, then enable
-   Pages with "GitHub Actions" as the source. Do not claim deployment success
-   until the live site is verified.
-2. **License confirmation.** Package manifests declare MIT; owner should confirm
-   before any npm publication.
-3. **Reference hardware.** No reference machine has been selected; all recorded
-   performance numbers are "pending baseline". No measured performance claims are
-   made anywhere in the docs.
-4. **npm namespace.** `@wirtualize` ownership is unverified; packages are not
+1. **License confirmation.** Package manifests and `LICENSE` declare MIT; owner
+   should confirm before npm publication.
+2. **Reference hardware.** No reference machine has been selected; all recorded
+   performance numbers are provisional software-rendered measurements. No
+   hardware-accelerated claim is made anywhere in the docs.
+3. **npm namespace.** `@wirtualize` ownership is unverified; packages are not
    published.
 
 ## Test snapshot
@@ -69,17 +68,17 @@ but not enabled.
 | --- | --- |
 | `tsc --noEmit` | pass |
 | `validate:tokens` | pass (88 contrast pairs, DESIGN.md parity) |
-| `validate:design` | pass (82 source files) |
+| `validate:design` | pass (86 source files) |
+| `pnpm lint` | pass (ESLint 10 + typescript-eslint) |
 | Vitest | pass (218 tests, 15 files) |
 | Playwright (chromium) | pass (28 checks incl. axe on every page and visual baselines) |
 | `pnpm build` | pass (packages + registry + docs) |
 | Registry consumer install | verified locally for `button` and `file-browser` |
-| GitHub Pages | blocked (private repo) — workflow ready |
+| GitHub Pages | live at https://wirtualize.github.io/wui/ (root, direct routes, registry) |
 
 ## Immediate next tasks
 
-1. Owner: enable Pages (public repo or eligible plan) and confirm license; merge
-   the deploy workflow and verify the live site.
+1. Owner: confirm the MIT license and npm namespace; publish packages when ready.
 2. Lead review of `artifacts/reference/*.png`; approve or amend provisional
    visual baselines and add the full 18-combination matrix to CI.
 3. Add shared-edge splitters between snapped windows; focusable resize handles.

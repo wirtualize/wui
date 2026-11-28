@@ -67,7 +67,7 @@ Directional milestones. Reorder only with technical evidence recorded in
 - [x] Validate `shadcn add` in a clean consumer project (`button`, `file-browser`) with TypeScript checks.
 - [ ] Publish `@wirtualize/wui*` after package-name/permission verification.
 - [ ] Independent-consumer theming and tree-shaking report.
-- [ ] GitHub Pages deployment verified live (private-repo Pages restriction).
+- [x] GitHub Pages deployment verified live at https://wirtualize.github.io/wui/.
 
 ## Continuous
 

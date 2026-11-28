@@ -377,7 +377,7 @@ unsubscribe()`}
       </div>
       <Callout tone="warning" title="What is not yet true">
         <p>
-          No npm release exists and GitHub Pages is not deployed. The Playwright and axe suite passes,
+          No npm release exists. GitHub Pages is deployed at <a href="https://wirtualize.github.io/wui/">wirtualize.github.io/wui</a>. The Playwright and axe suite passes,
           including every component page and the playground; the full visual-regression matrix and
           hardware-accelerated performance baselines are still being completed. Provisional
           software-rendered interaction measurements live in <code>bench/</code>.{" "}

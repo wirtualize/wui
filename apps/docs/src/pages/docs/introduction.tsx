@@ -296,9 +296,9 @@ export default function IntroductionPage() {
       <SectionHeading id="status" title="Pre-release status" />
       <Callout tone="warning" title="Read the status before planning a release">
         The repository is at <code>0.1.0</code>. Foundation, components and the desktop runtime are
-        implemented and type-check clean. Nothing is published to npm and GitHub Pages is not yet
-        deployed. The npm namespace, licence and private-repository Pages access are owner
-        decisions. See{" "}
+        implemented, type-check clean and documented at{" "}
+        <a href="https://wirtualize.github.io/wui/">wirtualize.github.io/wui</a>. Nothing is published
+        to npm; the npm namespace and licence remain owner decisions. See{" "}
         <a href={`${REPO_URL}/blob/main/STATUS.md`} target="_blank" rel="noreferrer">
           STATUS.md
         </a>{" "}

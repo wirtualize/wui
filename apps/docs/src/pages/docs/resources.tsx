@@ -702,7 +702,7 @@ const unreleased = [
   "Keyboard alternative for drag-and-drop files.",
   "Controller and D-pad spatial navigation; RTL audit and logical-property cleanup.",
   "Clean-consumer registry installation and npm publication after namespace and licence verification.",
-  "GitHub Pages deployment once private-repository Pages access is resolved.",
+  "Hardware-accelerated performance baselines on a documented reference machine.",
   "Committed reference hardware and performance baselines; full visual-regression matrix in CI.",
 ]
 

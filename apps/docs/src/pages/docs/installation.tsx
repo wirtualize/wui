@@ -204,7 +204,7 @@ import { Desktop } from "@wirtualize/wui-desktop"`}
       <SectionHeading
         id="registry"
         title="Install one component from the registry"
-        description="The shadcn registry is generated from WUI source. The public URL is the intended address pending live Pages deployment."
+        description="The shadcn registry is generated from WUI source and published with the documentation."
       />
       <div className="docs-prose">
         <p>
@@ -216,17 +216,14 @@ import { Desktop } from "@wirtualize/wui-desktop"`}
       <CodeBlock
         filename="Terminal"
         language="bash"
-        code={`# Intended registry URL. GitHub Pages is not deployed yet,
-# so this command is documentation, not a working install today.
-pnpm dlx shadcn@latest add https://wirtualize.github.io/wui/r/button.json`}
+        code={`pnpm dlx shadcn@latest add https://wirtualize.github.io/wui/r/button.json`}
       />
-      <Callout tone="warning" title="Live deployment pending">
+      <Callout tone="success" title="Registry and documentation are live">
         <p>
-          <code>https://wirtualize.github.io/wui/r/</code> is the intended registry base. The
-          repository is private and GitHub Pages access is blocked until the owner makes the
-          repository public or enables private Pages. The site is not live. Local registry
-          generation and clean-consumer installation are verified for <code>button</code> and the
-          composite <code>file-browser</code> item; see STATUS.md.
+          <code>https://wirtualize.github.io/wui/</code> hosts the documentation, playground and
+          registry manifest. Clean-consumer installation is verified for <code>button</code> and the
+          composite <code>file-browser</code> item, including TypeScript checks. See STATUS.md for the
+          verification record.
         </p>
       </Callout>
       <div className="docs-prose">

@@ -418,15 +418,14 @@ export function SyncRow({
         </p>
       </div>
       <CodeBlock
-        filename="Registry install (intended URL)"
+        filename="Registry install"
         language="bash"
-        code={`# The registry site is not live yet. This is the intended URL.
-pnpm dlx shadcn@latest add https://wirtualize.github.io/wui/r/settings.json`}
+        code={`pnpm dlx shadcn@latest add https://wirtualize.github.io/wui/r/settings.json`}
       />
       <div className="docs-prose">
         <p>
-          See <Link to="/docs/registry">Registry</Link> for manifests, dependency rules and the clean
-          consumer verification still on the roadmap.
+          See <Link to="/docs/registry">Registry</Link> for manifests, dependency rules and the
+          clean-consumer verification recorded in STATUS.md.
         </p>
       </div>
 
@@ -467,8 +466,8 @@ export function RegistryPage() {
         badges={
           <>
             <Badge variant="outline">shadcn registry</Badge>
-            <Badge variant="warning" dot>
-              Deployment pending
+            <Badge variant="success" dot>
+              Live on GitHub Pages
             </Badge>
           </>
         }
@@ -481,12 +480,12 @@ export function RegistryPage() {
         }
       />
 
-      <Callout tone="warning" title="The registry URL is intended, not live">
+      <Callout tone="success" title="The registry is live">
         <p>
-          The intended base is <code>https://wirtualize.github.io/wui/r/</code>. GitHub Pages is not
-          deployed: the repository is private and private-repository Pages requires an eligible plan or
-          a public repository. The generator produces registry JSON locally, but the hosted URLs do not
-          resolve today. Clean-consumer installation is still on the roadmap.
+          The base is <code>https://wirtualize.github.io/wui/r/</code>. Registry JSON is generated from
+          source during the docs build and published with GitHub Pages. Clean-consumer installation is
+          verified for <code>button</code> and the composite <code>file-browser</code> item, including
+          TypeScript checks.
         </p>
       </Callout>
 
@@ -500,8 +499,7 @@ export function RegistryPage() {
       <CodeBlock
         filename="Terminal"
         language="bash"
-        code={`# Intended command. The Pages site is not live yet.
-pnpm dlx shadcn@latest add https://wirtualize.github.io/wui/r/button.json
+        code={`pnpm dlx shadcn@latest add https://wirtualize.github.io/wui/r/button.json
 
 # Index of every item.
 https://wirtualize.github.io/wui/r/registry.json`}
