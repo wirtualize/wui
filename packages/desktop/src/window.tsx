@@ -475,6 +475,7 @@ export function Window({
             showControls={showControls}
             onPointerDown={beginMove}
             onDoubleClick={(event) => {
+              if (!event.currentTarget.contains(event.target as Node)) return
               if ((event.target as HTMLElement).closest("[data-window-controls], button")) return
               store.toggleMaximize(desktopWindow.id)
             }}
