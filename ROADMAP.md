@@ -19,8 +19,9 @@ Directional milestones. Reorder only with technical evidence recorded in
 - [x] Windows with focus, stacking, move, resize, minimize, maximize, snap.
 - [x] File manager, settings, command launcher, notifications, control center.
 - [x] Light/dark and all density/effects profiles available at runtime.
-- [ ] Capture and review the full 18-combination canonical screenshot matrix.
-- [ ] Lead-review replacement reference baselines (original Stitch screens absent).
+- [x] Capture a provisional 6-combination canonical screenshot set (`artifacts/reference/`).
+- [ ] Lead/owner review of replacement reference baselines (original Stitch screens absent).
+- [ ] Full 18-combination matrix in CI.
 
 ## Phase 2 — Component foundations
 
@@ -53,6 +54,7 @@ Directional milestones. Reorder only with technical evidence recorded in
 
 - [x] Touch density support, reduced motion, forced colors, high contrast.
 - [x] Browser-aware keymap and visible alternatives.
+- [x] axe-core Playwright coverage on docs and playground surfaces.
 - [ ] Coarse-pointer automatic density detection at host boundary.
 - [ ] Controller/D-pad spatial navigation.
 - [ ] RTL audit and logical-property cleanup.
@@ -61,7 +63,7 @@ Directional milestones. Reorder only with technical evidence recorded in
 ## Phase 6 — Distribution
 
 - [x] Registry generator and static registry assets.
-- [ ] Validate `npx shadcn add` in a clean consumer project.
+- [x] Validate `shadcn add` in a clean consumer project (`button`, `file-browser`) with TypeScript checks.
 - [ ] Publish `@wirtualize/wui*` after package-name/permission verification.
 - [ ] Independent-consumer theming and tree-shaking report.
 - [ ] GitHub Pages deployment verified live (private-repo Pages restriction).

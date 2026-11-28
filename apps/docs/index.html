@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-wui-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B0E15" />
+    <meta
+      name="description"
+      content="Wirtualize WUI — desktop-grade React components, design tokens and an optional window manager for the web."
+    />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <title>Wirtualize WUI — Desktop-grade React interfaces</title>
+    <script>
+      try {
+        var stored = JSON.parse(localStorage.getItem("wui-docs:appearance") || "{}")
+        var theme = stored.theme || "dark"
+        if (theme === "system") {
+          theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
+        }
+        var root = document.documentElement
+        root.dataset.wuiTheme = theme
+        root.dataset.density = stored.density || "comfortable"
+        root.dataset.wuiEffects = stored.effects || "rich"
+        if (stored.contrast === "high") root.dataset.contrast = "high"
+      } catch (error) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

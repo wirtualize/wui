@@ -1,0 +1,399 @@
+{
+  "name": "wui",
+  "homepage": "https://wirtualize.github.io/wui",
+  "items": [
+    {
+      "name": "utils",
+      "title": "Class utilities",
+      "description": "cn() helper combining clsx and tailwind-merge.",
+      "type": "registry:lib",
+      "files": [
+        "packages/ui/src/lib/cn.ts"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ]
+    },
+    {
+      "name": "format",
+      "title": "Formatting helpers",
+      "description": "Locale-aware byte, clock, date and relative-time formatting.",
+      "type": "registry:lib",
+      "files": [
+        "packages/ui/src/lib/format.ts"
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "icon",
+      "title": "Icon adapter",
+      "description": "Material Symbols default with an optional component-set adapter.",
+      "type": "registry:ui",
+      "files": [
+        "packages/ui/src/lib/icon.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "fuzzy",
+      "title": "Fuzzy matcher",
+      "description": "Deterministic fuzzy scoring and ranking for launchers.",
+      "type": "registry:lib",
+      "files": [
+        "packages/core/src/fuzzy.ts"
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "keymap",
+      "title": "Keyboard dispatch",
+      "description": "Browser-aware binding parser, matcher and dispatch.",
+      "type": "registry:lib",
+      "files": [
+        "packages/core/src/keymap.ts"
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "button",
+      "title": "Button",
+      "description": "Action control with variants, sizes, loading and asChild composition.",
+      "type": "registry:ui",
+      "files": [
+        "packages/ui/src/components/button.tsx"
+      ],
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils",
+        "icon"
+      ]
+    },
+    {
+      "name": "input",
+      "title": "Input and fields",
+      "description": "Input, textarea, search input, label and field composition.",
+      "type": "registry:ui",
+      "files": [
+        "packages/ui/src/components/input.tsx"
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils",
+        "icon",
+        "badge"
+      ]
+    },
+    {
+      "name": "badge",
+      "title": "Badge and keycap",
+      "description": "Status badges, keycaps, separators, progress, skeleton, spinner and avatar.",
+      "type": "registry:ui",
+      "files": [
+        "packages/ui/src/components/badge.tsx"
+      ],
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils",
+        "icon"
+      ]
+    },
+    {
+      "name": "selection",
+      "title": "Selection controls",
+      "description": "Checkbox, radio group, switch, slider and settings choice row.",
+      "type": "registry:ui",
+      "files": [
+        "packages/ui/src/components/selection.tsx"
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils",
+        "icon"
+      ]
+    },
+    {
+      "name": "overlays",
+      "title": "Dialogs, sheets and popovers",
+      "description": "Dialog, alert dialog, sheet, popover, tooltip and icon tip.",
+      "type": "registry:ui",
+      "files": [
+        "packages/ui/src/components/overlays.tsx"
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils",
+        "icon",
+        "button"
+      ]
+    },
+    {
+      "name": "menu",
+      "title": "Menus",
+      "description": "Dropdown and context menus with checkbox, radio and submenus.",
+      "type": "registry:ui",
+      "files": [
+        "packages/ui/src/components/menu.tsx"
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils",
+        "icon"
+      ]
+    },
+    {
+      "name": "select",
+      "title": "Select and combobox",
+      "description": "Radix select and a searchable fuzzy combobox.",
+      "type": "registry:ui",
+      "files": [
+        "packages/ui/src/components/select.tsx"
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils",
+        "icon",
+        "fuzzy"
+      ]
+    },
+    {
+      "name": "tabs",
+      "title": "Tabs, accordion and scroll area",
+      "description": "Disclosure and navigation primitives with styled scrollbars.",
+      "type": "registry:ui",
+      "files": [
+        "packages/ui/src/components/tabs.tsx"
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils",
+        "icon"
+      ]
+    },
+    {
+      "name": "toast",
+      "title": "Toast",
+      "description": "Scoped toast provider with tone, action and swipe dismissal.",
+      "type": "registry:ui",
+      "files": [
+        "packages/ui/src/components/toast.tsx"
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils",
+        "icon"
+      ]
+    },
+    {
+      "name": "command",
+      "title": "Command palette",
+      "description": "Keyboard-first launcher with fuzzy groups and keycaps.",
+      "type": "registry:ui",
+      "files": [
+        "packages/ui/src/components/command.tsx"
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils",
+        "icon",
+        "badge",
+        "fuzzy"
+      ]
+    },
+    {
+      "name": "layout",
+      "title": "Application layout",
+      "description": "App layout, header, toolbar, sidebar, navigation, inspector, status bar, breadcrumbs, empty state and application icon.",
+      "type": "registry:ui",
+      "files": [
+        "packages/ui/src/components/layout.tsx"
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils",
+        "icon",
+        "badge",
+        "keymap"
+      ]
+    },
+    {
+      "name": "split-pane",
+      "title": "Split pane",
+      "description": "Draggable and keyboard-resizable panes.",
+      "type": "registry:ui",
+      "files": [
+        "packages/ui/src/components/split-pane.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "data-table",
+      "title": "Data table",
+      "description": "Sortable, selectable accessible data table.",
+      "type": "registry:ui",
+      "files": [
+        "packages/ui/src/components/data-table.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "icon",
+        "selection",
+        "layout"
+      ]
+    },
+    {
+      "name": "list-view",
+      "title": "List, tree and file grid",
+      "description": "Selection lists, hierarchical trees and file icon grids.",
+      "type": "registry:ui",
+      "files": [
+        "packages/ui/src/components/list-view.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "icon"
+      ]
+    },
+    {
+      "name": "settings",
+      "title": "Settings and property grid",
+      "description": "Settings layout, page, group, row and property grid.",
+      "type": "registry:ui",
+      "files": [
+        "packages/ui/src/components/settings.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "icon",
+        "layout"
+      ]
+    },
+    {
+      "name": "file-browser",
+      "title": "File browser",
+      "description": "Data-driven file manager with toolbar, breadcrumbs, filtering and views.",
+      "type": "registry:ui",
+      "files": [
+        "packages/ui/src/components/file-browser.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "icon",
+        "format",
+        "input",
+        "button",
+        "layout",
+        "list-view",
+        "data-table",
+        "badge"
+      ]
+    },
+    {
+      "name": "search-results",
+      "title": "Search results and terminal",
+      "description": "Fuzzy grouped results and a presentational terminal surface.",
+      "type": "registry:ui",
+      "files": [
+        "packages/ui/src/components/search-results.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "icon",
+        "badge",
+        "fuzzy"
+      ]
+    },
+    {
+      "name": "theme",
+      "title": "WUI theme and tokens",
+      "description": "Generated design tokens, shadcn bridge, glass tiers and motion primitives.",
+      "type": "registry:style",
+      "files": [
+        "packages/ui/src/styles/tokens.generated.css",
+        "packages/ui/src/styles.css"
+      ],
+      "dependencies": []
+    }
+  ],
+  "aliases": {
+    "icon-button": "button",
+    "input": "input",
+    "textarea": "input",
+    "search-input": "input",
+    "combobox": "select",
+    "checkbox": "selection",
+    "radio-group": "selection",
+    "switch": "selection",
+    "slider": "selection",
+    "kbd": "badge",
+    "progress": "badge",
+    "skeleton": "badge",
+    "avatar": "badge",
+    "separator": "badge",
+    "tooltip": "overlays",
+    "scroll-area": "tabs",
+    "dialog": "overlays",
+    "alert-dialog": "overlays",
+    "sheet": "overlays",
+    "popover": "overlays",
+    "dropdown-menu": "menu",
+    "context-menu": "menu",
+    "command-palette": "command",
+    "app-layout": "layout",
+    "app-header": "layout",
+    "toolbar": "layout",
+    "sidebar": "layout",
+    "inspector-panel": "layout",
+    "status-bar": "layout",
+    "breadcrumbs": "layout",
+    "empty-state": "layout",
+    "keyboard-shortcut": "layout",
+    "application-icon": "layout",
+    "split-pane": "split-pane",
+    "tree-view": "list-view",
+    "file-grid": "list-view",
+    "property-grid": "settings",
+    "settings": "settings",
+    "data-table": "data-table",
+    "list-view": "list-view",
+    "file-browser": "file-browser",
+    "search-results": "search-results",
+    "terminal-view": "search-results",
+    "resizable-panel": "split-pane"
+  }
+}

@@ -1,0 +1,7 @@
+export { FilesApp } from "./FilesApp"
+export { SettingsApp } from "./SettingsApp"
+export { EditorApp } from "./EditorApp"
+export { CalculatorApp } from "./CalculatorApp"
+export { MonitorApp } from "./MonitorApp"
+export { TerminalApp } from "./TerminalApp"
+export { ComponentExplorerApp } from "./ComponentExplorerApp"

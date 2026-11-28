@@ -4,8 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node ../../scripts/build-registry.mjs",
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node ../../scripts/postbuild-docs.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

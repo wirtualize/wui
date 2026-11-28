@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wirtualize.github.io/wui/sitemap.xml
