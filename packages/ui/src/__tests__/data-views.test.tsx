@@ -175,11 +175,7 @@ describe("NavigationList", () => {
     return <NavigationList items={items} value={value} onValueChange={setValue} label="Settings sections" />
   }
 
-  const navItem = (label: string): HTMLElement => {
-    const element = screen.getByText(label).closest<HTMLElement>("[role='listitem']")
-    if (!element) throw new Error(`Missing navigation item ${label}`)
-    return element
-  }
+  const navItem = (label: string): HTMLElement => screen.getByRole("button", { name: label })
 
   it("changes selection on click and with arrow keys", async () => {
     const user = userEvent.setup()

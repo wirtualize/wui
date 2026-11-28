@@ -253,10 +253,9 @@ export const NavigationList = React.forwardRef<HTMLDivElement, NavigationListPro
         {items.map((item) => {
           const active = item.id === value
           return (
+            <div key={item.id} role="listitem">
             <button
-              key={item.id}
               type="button"
-              role="listitem"
               data-nav-id={item.id}
               aria-current={active ? "page" : undefined}
               aria-disabled={item.disabled || undefined}
@@ -282,6 +281,7 @@ export const NavigationList = React.forwardRef<HTMLDivElement, NavigationListPro
               </span>
               {item.badge ? <span className="shrink-0">{item.badge}</span> : null}
             </button>
+            </div>
           )
         })}
       </div>
