@@ -48,7 +48,7 @@ describe("SystemPanel", () => {
     const user = userEvent.setup()
     render(<Desktop apps={[filesApp]} />)
 
-    const clock = screen.getByRole("button", { name: "Open notifications" })
+    const clock = screen.getByRole("button", { name: /Notifications and calendar/ })
     expect(within(clock).getByText(/\d{2}:\d{2}/)).toBeInTheDocument()
 
     const workspaceTwo = screen.getByRole("button", { name: "Workspace 2" })
@@ -78,7 +78,7 @@ describe("SystemPanel", () => {
     const user = userEvent.setup()
     render(<Desktop apps={[filesApp]} />)
 
-    await user.click(screen.getByRole("button", { name: "Open notifications" }))
+    await user.click(screen.getByRole("button", { name: /Notifications and calendar/ }))
     expect(await screen.findByText("You're all caught up")).toBeInTheDocument()
     expect(
       screen.getByText("System and application notifications appear here."),
