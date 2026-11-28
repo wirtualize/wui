@@ -1,0 +1,307 @@
+/*
+ * WUI design tokens — GENERATED FILE, DO NOT EDIT.
+ * Source: tokens/wui.tokens.json
+ * Regenerate with: pnpm build:tokens
+ */
+
+:root {
+  --wui-font-display: 'Red Hat Text Variable', 'Red Hat Text', ui-sans-serif, system-ui, sans-serif;
+  --wui-font-sans: 'Geist Variable', Geist, ui-sans-serif, system-ui, sans-serif;
+  --wui-font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+  --wui-font-icons: 'Material Symbols Outlined Variable', 'Material Symbols Outlined';
+  --wui-typography-display-lg: 600 40px/44px 'Red Hat Text Variable', 'Red Hat Text', ui-sans-serif, system-ui, sans-serif;
+  --wui-typography-display-lg-tracking: -0.75px;
+  --wui-typography-display-lg-mobile: 600 32px/36px 'Red Hat Text Variable', 'Red Hat Text', ui-sans-serif, system-ui, sans-serif;
+  --wui-typography-display-lg-mobile-tracking: -0.5px;
+  --wui-typography-display-md: 600 34px/38px 'Red Hat Text Variable', 'Red Hat Text', ui-sans-serif, system-ui, sans-serif;
+  --wui-typography-display-md-tracking: -0.5px;
+  --wui-typography-display-md-mobile: 600 28px/32px 'Red Hat Text Variable', 'Red Hat Text', ui-sans-serif, system-ui, sans-serif;
+  --wui-typography-display-md-mobile-tracking: -0.25px;
+  --wui-typography-headline-lg: 600 24px/30px 'Red Hat Text Variable', 'Red Hat Text', ui-sans-serif, system-ui, sans-serif;
+  --wui-typography-headline-lg-tracking: -0.25px;
+  --wui-typography-headline-md: 600 18px/24px 'Red Hat Text Variable', 'Red Hat Text', ui-sans-serif, system-ui, sans-serif;
+  --wui-typography-headline-md-tracking: -0.15px;
+  --wui-typography-title-lg: 600 15px/20px 'Geist Variable', Geist, ui-sans-serif, system-ui, sans-serif;
+  --wui-typography-title-lg-tracking: -0.1px;
+  --wui-typography-title-md: 500 14px/20px 'Geist Variable', Geist, ui-sans-serif, system-ui, sans-serif;
+  --wui-typography-title-md-tracking: 0px;
+  --wui-typography-title-sm: 500 13px/18px 'Geist Variable', Geist, ui-sans-serif, system-ui, sans-serif;
+  --wui-typography-title-sm-tracking: 0px;
+  --wui-typography-body-lg: 400 15px/22px 'Geist Variable', Geist, ui-sans-serif, system-ui, sans-serif;
+  --wui-typography-body-lg-tracking: 0px;
+  --wui-typography-body-md: 400 13px/20px 'Geist Variable', Geist, ui-sans-serif, system-ui, sans-serif;
+  --wui-typography-body-md-tracking: 0px;
+  --wui-typography-body-sm: 400 12px/16px 'Geist Variable', Geist, ui-sans-serif, system-ui, sans-serif;
+  --wui-typography-body-sm-tracking: 0.1px;
+  --wui-typography-label-lg: 500 13px/16px 'Geist Variable', Geist, ui-sans-serif, system-ui, sans-serif;
+  --wui-typography-label-lg-tracking: 0.1px;
+  --wui-typography-label-md: 500 12px/16px 'Geist Variable', Geist, ui-sans-serif, system-ui, sans-serif;
+  --wui-typography-label-md-tracking: 0.2px;
+  --wui-typography-label-sm: 500 12px/16px 'Geist Variable', Geist, ui-sans-serif, system-ui, sans-serif;
+  --wui-typography-label-sm-tracking: 0.3px;
+  --wui-typography-mono-md: 400 13px/18px 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+  --wui-typography-mono-md-tracking: 0px;
+  --wui-typography-mono-sm: 500 12px/16px 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+  --wui-typography-mono-sm-tracking: 0.2px;
+  --wui-space-gutter-xs: 4px;
+  --wui-space-gutter-sm: 8px;
+  --wui-space-gutter-md: 12px;
+  --wui-space-gutter-lg: 16px;
+  --wui-space-gutter-xl: 24px;
+  --wui-space-section: 32px;
+  --wui-space-window-gap: 8px;
+  --wui-space-panel-height: 32px;
+  --wui-space-dock-margin: 12px;
+  --wui-space-dock-height: 56px;
+  --wui-space-dock-icon: 44px;
+  --wui-space-page-margin: 20px;
+  --wui-radius-sm: 6px;
+  --wui-radius-default: 10px;
+  --wui-radius-md: 12px;
+  --wui-radius-lg: 14px;
+  --wui-radius-xl: 18px;
+  --wui-radius-full: 9999px;
+  --wui-icon-xs: 14px;
+  --wui-icon-sm: 16px;
+  --wui-icon-md: 20px;
+  --wui-icon-lg: 24px;
+  --wui-icon-dock: 40px;
+  --wui-density-compact: undefinedpx;
+  --wui-density-comfortable: undefinedpx;
+  --wui-density-touch: undefinedpx;
+  --wui-hairline-$value: undefinedpx;
+  --wui-hairline-high-contrast-$value: undefinedpx;
+  --wui-focus-ring-$value: undefinedpx;
+  --wui-sidebar-md-$value: undefinedpx;
+  --wui-inspector-min-$value: undefinedpx;
+  --wui-inspector-max-$value: undefinedpx;
+  --wui-launcher-width-$value: undefinedpx;
+  --wui-duration-state-change: 100ms;
+  --wui-duration-surface-enter: 180ms;
+  --wui-duration-surface-exit: 120ms;
+  --wui-duration-window-transition: 240ms;
+  --wui-duration-workspace-switch: 260ms;
+  --wui-ease-state-change: cubic-bezier(0.2, 0, 0, 1);
+  --wui-ease-surface-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --wui-ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+  --wui-ease-window-transition: cubic-bezier(0.22, 1, 0.36, 1);
+  --wui-ease-workspace-switch: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Density: comfortable (default) */
+  --wui-control-h: 34px;
+  --wui-row-h: 36px;
+  --wui-header-h: 40px;
+  --wui-density-gap: 8px;
+
+  /* Typography role aliases (density-aware) */
+  --wui-type-body: var(--wui-typography-body-md);
+  --wui-type-body-tracking: var(--wui-typography-body-md-tracking);
+  --wui-type-label: var(--wui-typography-label-md);
+  --wui-type-label-tracking: var(--wui-typography-label-md-tracking);
+  --wui-type-title: var(--wui-typography-title-md);
+  --wui-type-title-tracking: var(--wui-typography-title-md-tracking);
+}
+
+/* Light is the default. Explicit light scopes remain light inside dark containers. */
+:root,
+[data-wui-theme="light"] {
+  --wui-primary: #515D8C;
+  --wui-on-primary: #FAF8FF;
+  --wui-primary-container: #BBC7FD;
+  --wui-on-primary-container: #34406D;
+  --wui-secondary: #5A5E72;
+  --wui-on-secondary: #FAF8FF;
+  --wui-secondary-container: #DEE1F9;
+  --wui-on-secondary-container: #4D5164;
+  --wui-tertiary: #006592;
+  --wui-on-tertiary: #F5F9FF;
+  --wui-tertiary-container: #34B5FA;
+  --wui-on-tertiary-container: #003047;
+  --wui-error: #B6252F;
+  --wui-on-error: #FFF7F6;
+  --wui-error-container: #FE5A5D;
+  --wui-on-error-container: #60000D;
+  --wui-background: #FAF9FF;
+  --wui-on-background: #2D3241;
+  --wui-surface: #FAF9FF;
+  --wui-surface-dim: #D4D9ED;
+  --wui-surface-bright: #FAF9FF;
+  --wui-surface-container-lowest: #FFFFFF;
+  --wui-surface-container-low: #F1F3FF;
+  --wui-surface-container: #EAEDFD;
+  --wui-surface-container-high: #E4E8F8;
+  --wui-surface-container-highest: #DDE2F5;
+  --wui-on-surface: #2D3241;
+  --wui-surface-variant: #DDE2F5;
+  --wui-on-surface-variant: #595F6F;
+  --wui-outline: #757A8B;
+  --wui-outline-variant: #ACB1C4;
+  --wui-inverse-surface: #0B0E15;
+  --wui-inverse-on-surface: #9B9CA6;
+  --wui-inverse-primary: #BBC7FD;
+  --wui-shadow: #000000;
+  --wui-scrim: #000000;
+  --wui-success: #006D42;
+  --wui-on-success: #FFFFFF;
+  --wui-success-container: #8AF8B9;
+  --wui-on-success-container: #002111;
+  --wui-warning: #835500;
+  --wui-on-warning: #FFFFFF;
+  --wui-warning-container: #FFDDB4;
+  --wui-on-warning-container: #291800;
+  color-scheme: light;
+}
+
+[data-wui-theme="dark"],
+.dark {
+  --wui-primary: #BCC5EE;
+  --wui-on-primary: #363E61;
+  --wui-primary-container: #485174;
+  --wui-on-primary-container: #DDE2FF;
+  --wui-secondary: #C2C5DD;
+  --wui-on-secondary: #3B3F52;
+  --wui-secondary-container: #363B4D;
+  --wui-on-secondary-container: #BBBED5;
+  --wui-tertiary: #61C2FF;
+  --wui-on-tertiary: #003B56;
+  --wui-tertiary-container: #34B5FA;
+  --wui-on-tertiary-container: #003047;
+  --wui-error: #FF7070;
+  --wui-on-error: #490008;
+  --wui-error-container: #92011A;
+  --wui-on-error-container: #FF9996;
+  --wui-background: #0B0E15;
+  --wui-on-background: #E0E5F8;
+  --wui-surface: #0B0E15;
+  --wui-surface-dim: #0B0E15;
+  --wui-surface-bright: #262C3A;
+  --wui-surface-container-lowest: #000000;
+  --wui-surface-container-low: #10131C;
+  --wui-surface-container: #151924;
+  --wui-surface-container-high: #1B1F2B;
+  --wui-surface-container-highest: #202634;
+  --wui-on-surface: #E0E5F8;
+  --wui-surface-variant: #202634;
+  --wui-on-surface-variant: #A5ABBD;
+  --wui-outline: #707586;
+  --wui-outline-variant: #424857;
+  --wui-inverse-surface: #FAF9FF;
+  --wui-inverse-on-surface: #52555D;
+  --wui-inverse-primary: #555D82;
+  --wui-shadow: #000000;
+  --wui-scrim: #000000;
+  --wui-success: #6DDC9E;
+  --wui-on-success: #003920;
+  --wui-success-container: #005231;
+  --wui-on-success-container: #8AF8B9;
+  --wui-warning: #FFB955;
+  --wui-on-warning: #452B00;
+  --wui-warning-container: #633F00;
+  --wui-on-warning-container: #FFDDB4;
+  color-scheme: dark;
+}
+
+[data-density="compact"] {
+  --wui-control-h: 26px;
+  --wui-row-h: 28px;
+  --wui-header-h: 32px;
+  --wui-density-gap: 4px;
+  --wui-type-body: var(--wui-typography-body-sm);
+  --wui-type-body-tracking: var(--wui-typography-body-sm-tracking);
+  --wui-type-label: var(--wui-typography-label-sm);
+  --wui-type-label-tracking: var(--wui-typography-label-sm-tracking);
+  --wui-type-title: var(--wui-typography-title-sm);
+  --wui-type-title-tracking: var(--wui-typography-title-sm-tracking);
+}
+
+[data-density="touch"] {
+  --wui-control-h: 44px;
+  --wui-row-h: 48px;
+  --wui-header-h: 48px;
+  --wui-density-gap: 12px;
+  --wui-type-body: var(--wui-typography-body-lg);
+  --wui-type-body-tracking: var(--wui-typography-body-lg-tracking);
+  --wui-type-label: var(--wui-typography-label-lg);
+  --wui-type-label-tracking: var(--wui-typography-label-lg-tracking);
+  --wui-type-title: var(--wui-typography-title-lg);
+  --wui-type-title-tracking: var(--wui-typography-title-lg-tracking);
+}
+
+/* Visual effects profiles. Geometry, radii and borders never change. */
+:root {
+  --wui-blur-chrome: 20px;
+  --wui-blur-overlay: 28px;
+  --wui-saturate-chrome: 160%;
+  --wui-saturate-overlay: 180%;
+  --wui-chrome-alpha: 0.78;
+  --wui-overlay-alpha: 0.86;
+  --wui-chrome-tint-opacity: 0.06;
+  --wui-shadow-chrome: 0 1px 0 0 rgba(255, 255, 255, 0.12) inset, 0 12px 32px -12px rgba(0, 0, 0, 0.5),
+    0 2px 10px -4px rgba(0, 0, 0, 0.35);
+  --wui-shadow-overlay: 0 1px 0 0 rgba(255, 255, 255, 0.1) inset, 0 20px 48px -12px rgba(0, 0, 0, 0.45),
+    0 4px 14px -6px rgba(0, 0, 0, 0.3);
+  --wui-shadow-window: 0 24px 64px -24px rgba(0, 0, 0, 0.55), 0 8px 24px -12px rgba(0, 0, 0, 0.35),
+    0 1px 0 0 rgba(255, 255, 255, 0.08) inset;
+}
+
+[data-wui-theme="light"],
+:root:not([data-wui-theme="dark"]):not(.dark) {
+  --wui-chrome-alpha: 0.82;
+  --wui-shadow-chrome: 0 1px 0 0 rgba(255, 255, 255, 0.65) inset, 0 12px 32px -14px rgba(45, 50, 65, 0.32),
+    0 2px 10px -4px rgba(45, 50, 65, 0.16);
+  --wui-shadow-overlay: 0 1px 0 0 rgba(255, 255, 255, 0.7) inset, 0 20px 48px -16px rgba(45, 50, 65, 0.3),
+    0 4px 14px -8px rgba(45, 50, 65, 0.18);
+  --wui-shadow-window: 0 24px 64px -28px rgba(45, 50, 65, 0.42), 0 8px 24px -14px rgba(45, 50, 65, 0.2),
+    0 1px 0 0 rgba(255, 255, 255, 0.7) inset;
+}
+
+[data-wui-effects="balanced"] {
+  --wui-blur-chrome: 12px;
+  --wui-blur-overlay: 12px;
+  --wui-saturate-chrome: 120%;
+  --wui-saturate-overlay: 120%;
+  --wui-chrome-tint-opacity: 0;
+}
+
+[data-wui-effects="performance"] {
+  --wui-blur-chrome: 0px;
+  --wui-blur-overlay: 0px;
+  --wui-saturate-chrome: 100%;
+  --wui-saturate-overlay: 100%;
+  --wui-chrome-alpha: 1;
+  --wui-overlay-alpha: 1;
+  --wui-chrome-tint-opacity: 0;
+  --wui-shadow-chrome: 0 2px 0 0 rgba(0, 0, 0, 0.06);
+  --wui-shadow-overlay: 0 2px 0 0 rgba(0, 0, 0, 0.08);
+  --wui-shadow-window: 0 2px 0 0 rgba(0, 0, 0, 0.1);
+}
+
+/* Forced colors and high contrast: opaque surfaces, no blur, stronger boundaries. */
+@media (forced-colors: active) {
+  :root {
+    --wui-blur-chrome: 0px;
+    --wui-blur-overlay: 0px;
+    --wui-chrome-alpha: 1;
+    --wui-overlay-alpha: 1;
+    --wui-chrome-tint-opacity: 0;
+  }
+}
+
+[data-contrast="high"] {
+  --wui-blur-chrome: 0px;
+  --wui-blur-overlay: 0px;
+  --wui-chrome-alpha: 1;
+  --wui-overlay-alpha: 1;
+  --wui-chrome-tint-opacity: 0;
+  --wui-hairline: 1.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --wui-duration-state-change: 100ms;
+    --wui-duration-surface-enter: 100ms;
+    --wui-duration-surface-exit: 100ms;
+    --wui-duration-window-transition: 0ms;
+    --wui-duration-workspace-switch: 0ms;
+  }
+}

@@ -1,0 +1,306 @@
+@import "../../ui/src/styles.css";
+
+/* ---------------------------------------------------------------- wallpaper */
+
+.wui-wallpaper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.wui-wallpaper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 120% at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.24));
+}
+
+[data-wui-theme="light"] .wui-wallpaper::after {
+  background: radial-gradient(120% 120% at 50% 40%, transparent 60%, rgba(45, 50, 65, 0.16));
+}
+
+.wui-wallpaper-aurora {
+  background:
+    radial-gradient(90% 70% at 18% 12%, color-mix(in srgb, var(--wui-primary-container) 85%, transparent), transparent 62%),
+    radial-gradient(80% 60% at 82% 20%, color-mix(in srgb, var(--wui-tertiary-container) 75%, transparent), transparent 58%),
+    radial-gradient(120% 90% at 60% 95%, color-mix(in srgb, var(--wui-success-container) 70%, transparent), transparent 60%),
+    linear-gradient(160deg, var(--wui-surface-container-low), var(--wui-surface-container-high));
+  background-blend-mode: normal, normal, normal, normal;
+}
+
+.wui-wallpaper-dune {
+  background:
+    radial-gradient(120% 80% at 80% 85%, color-mix(in srgb, var(--wui-warning-container) 80%, transparent), transparent 62%),
+    radial-gradient(90% 70% at 15% 90%, color-mix(in srgb, var(--wui-error-container) 55%, transparent), transparent 55%),
+    linear-gradient(200deg, var(--wui-surface-container-low), var(--wui-surface-container) 60%);
+}
+
+.wui-wallpaper-meadow {
+  background:
+    radial-gradient(100% 70% at 30% 15%, color-mix(in srgb, var(--wui-success-container) 80%, transparent), transparent 60%),
+    radial-gradient(80% 70% at 85% 80%, color-mix(in srgb, var(--wui-tertiary-container) 70%, transparent), transparent 58%),
+    linear-gradient(150deg, var(--wui-surface-container), var(--wui-surface-container-high));
+}
+
+.wui-wallpaper-graphite {
+  background:
+    radial-gradient(120% 100% at 50% 0%, color-mix(in srgb, var(--wui-surface-container-high) 90%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--wui-surface-container-low), var(--wui-surface-dim));
+}
+
+/* ------------------------------------------------------------------ windows */
+
+.wui-window {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--wui-radius-xl);
+  background: var(--wui-surface-container-lowest);
+  color: var(--wui-on-surface);
+  outline: 1px solid color-mix(in srgb, var(--wui-outline-variant) 70%, transparent);
+  outline-offset: -1px;
+  overflow: hidden;
+  box-shadow: var(--wui-shadow-window);
+  contain: layout paint;
+}
+
+.wui-window[data-focused="true"] {
+  box-shadow:
+    var(--wui-shadow-window),
+    0 0 0 1px color-mix(in srgb, var(--wui-primary) 25%, transparent);
+}
+
+.wui-window[data-focused="false"] {
+  box-shadow: 0 12px 36px -20px rgba(0, 0, 0, 0.4);
+}
+
+.wui-window[data-mode="maximized"],
+.wui-window[data-mode="fullscreen"] {
+  border-radius: 0;
+}
+
+.wui-window[data-mode="tiled"] {
+  border-radius: var(--wui-radius-md);
+}
+
+.wui-window[data-entering="true"] {
+  animation: wui-window-in var(--wui-duration-window-transition) var(--wui-ease-window-transition);
+}
+
+.wui-window[data-minimizing="true"] {
+  opacity: 0;
+  transform-origin: 50% 100%;
+  transition:
+    transform var(--wui-duration-window-transition) var(--wui-ease-window-transition),
+    opacity var(--wui-duration-window-transition) var(--wui-ease-window-transition);
+  transform: scale(0.85);
+}
+
+.wui-window[data-inactive-workspace="true"] {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.96);
+}
+
+.wui-window-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--wui-header-h);
+  padding-inline: 8px;
+  flex: none;
+  border-bottom: var(--wui-hairline) solid color-mix(in srgb, var(--wui-outline-variant) 60%, transparent);
+  background: color-mix(in srgb, var(--wui-surface-container-high) calc(var(--wui-chrome-alpha) * 100%), transparent);
+  backdrop-filter: blur(var(--wui-blur-chrome)) saturate(var(--wui-saturate-chrome));
+  user-select: none;
+  touch-action: none;
+}
+
+.wui-window[data-focused="false"] .wui-window-header {
+  color: var(--wui-on-surface-variant);
+}
+
+.wui-resize-handle {
+  position: absolute;
+  z-index: 20;
+  touch-action: none;
+}
+
+.wui-resize-n {
+  top: -3px;
+  left: 8px;
+  right: 8px;
+  height: 6px;
+  cursor: ns-resize;
+}
+.wui-resize-s {
+  bottom: -3px;
+  left: 8px;
+  right: 8px;
+  height: 6px;
+  cursor: ns-resize;
+}
+.wui-resize-e {
+  right: -3px;
+  top: 8px;
+  bottom: 8px;
+  width: 6px;
+  cursor: ew-resize;
+}
+.wui-resize-w {
+  left: -3px;
+  top: 8px;
+  bottom: 8px;
+  width: 6px;
+  cursor: ew-resize;
+}
+.wui-resize-ne {
+  top: -3px;
+  right: -3px;
+  width: 12px;
+  height: 12px;
+  cursor: nesw-resize;
+}
+.wui-resize-nw {
+  top: -3px;
+  left: -3px;
+  width: 12px;
+  height: 12px;
+  cursor: nwse-resize;
+}
+.wui-resize-se {
+  bottom: -3px;
+  right: -3px;
+  width: 12px;
+  height: 12px;
+  cursor: nwse-resize;
+}
+.wui-resize-sw {
+  bottom: -3px;
+  left: -3px;
+  width: 12px;
+  height: 12px;
+  cursor: nesw-resize;
+}
+
+.wui-snap-preview {
+  position: absolute;
+  z-index: 5;
+  border-radius: var(--wui-radius-md);
+  background: color-mix(in srgb, var(--wui-primary-container) 28%, transparent);
+  border: 1px solid color-mix(in srgb, var(--wui-primary) 60%, transparent);
+  transition:
+    inset var(--wui-duration-state-change) var(--wui-ease-state-change),
+    opacity var(--wui-duration-state-change) ease;
+  pointer-events: none;
+}
+
+/* -------------------------------------------------------------------- dock */
+
+.wui-dock {
+  position: absolute;
+  bottom: var(--wui-space-dock-margin);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--wui-space-dock-height);
+  padding: 6px;
+  border-radius: var(--wui-radius-xl);
+  z-index: 40;
+}
+
+.wui-dock-item {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--wui-space-dock-icon);
+  height: var(--wui-space-dock-icon);
+  border-radius: var(--wui-radius-md);
+  transition: transform var(--wui-duration-state-change) var(--wui-ease-state-change);
+}
+
+.wui-dock-item:hover {
+  transform: translateY(-4px) scale(1.08);
+}
+
+.wui-dock-item:active {
+  transform: translateY(-1px) scale(0.96);
+}
+
+.wui-dock-item[data-running="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--wui-primary);
+}
+
+.wui-dock-item[data-minimized="true"]::after {
+  background: var(--wui-on-surface-variant);
+}
+
+/* ------------------------------------------------------------- system panel */
+
+.wui-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--wui-space-panel-height);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 10px;
+  z-index: 40;
+  font-variant-numeric: tabular-nums;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  border-bottom: var(--wui-hairline) solid color-mix(in srgb, var(--wui-outline-variant) 55%, transparent);
+}
+
+/* ------------------------------------------------------------------ motion */
+
+@keyframes wui-window-in {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--wui-window-x), var(--wui-window-y), 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(var(--wui-window-x), var(--wui-window-y), 0) scale(1);
+  }
+}
+
+@keyframes wui-workspace-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.wui-workspace-canvas {
+  animation: wui-workspace-in var(--wui-duration-workspace-switch) var(--wui-ease-workspace-switch);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wui-window[data-entering="true"],
+  .wui-workspace-canvas {
+    animation: none;
+  }
+  .wui-dock-item:hover {
+    transform: none;
+  }
+}

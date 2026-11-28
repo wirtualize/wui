@@ -1,0 +1,51 @@
+{
+  "name": "wui-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.18.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @wirtualize/docs dev",
+    "build": "pnpm build:tokens && pnpm build:packages && pnpm build:registry && pnpm build:docs",
+    "build:tokens": "node scripts/build-tokens.mjs",
+    "build:packages": "pnpm --filter @wirtualize/wui-core build && pnpm --filter @wirtualize/wui build && pnpm --filter @wirtualize/wui-desktop build",
+    "build:registry": "node scripts/build-registry.mjs",
+    "build:docs": "pnpm --filter @wirtualize/docs build",
+    "preview": "pnpm --filter @wirtualize/docs preview",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "validate:tokens": "node scripts/validate-tokens.mjs",
+    "validate:design": "node scripts/validate-design.mjs",
+    "validate": "pnpm validate:tokens && pnpm validate:design && pnpm typecheck && pnpm test",
+    "screenshots": "node scripts/capture-reference.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.3.0",
+    "axe-core": "^4.14.1",
+    "jsdom": "^31.0.1",
+    "postcss": "^8.5.6",
+    "prettier": "^3.6.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2",
+    "yaml": "^2.8.1"
+  }
+}

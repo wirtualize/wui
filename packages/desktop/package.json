@@ -1,0 +1,32 @@
+{
+  "name": "@wirtualize/wui-desktop",
+  "version": "0.1.0",
+  "description": "Optional desktop shell, window manager, dock and workspace layer for Wirtualize WUI.",
+  "type": "module",
+  "license": "MIT",
+  "sideEffects": ["**/*.css"],
+  "files": ["dist", "src"],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/desktop.css"
+  },
+  "dependencies": {
+    "@wirtualize/wui": "workspace:*",
+    "@wirtualize/wui-core": "workspace:*",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.7.1"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "scripts": {
+    "build": "vite build"
+  }
+}

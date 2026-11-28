@@ -1,0 +1,364 @@
+@import "./styles/tokens.generated.css";
+
+/*
+ * WUI theme bridge. Maps WUI semantic tokens onto Tailwind's theme namespace
+ * and the standard shadcn/ui variables so WUI components and shadcn components
+ * can coexist in the same application.
+ *
+ * No preflight or global reset lives here — consumers own their document.
+ */
+@theme inline {
+  --font-sans: var(--wui-font-sans);
+  --font-display: var(--wui-font-display);
+  --font-mono: var(--wui-font-mono);
+
+  --color-background: var(--wui-background);
+  --color-foreground: var(--wui-on-background);
+  --color-card: var(--wui-surface-container);
+  --color-card-foreground: var(--wui-on-surface);
+  --color-popover: var(--wui-surface-container-high);
+  --color-popover-foreground: var(--wui-on-surface);
+  --color-primary: var(--wui-primary);
+  --color-primary-foreground: var(--wui-on-primary);
+  --color-secondary: var(--wui-secondary-container);
+  --color-secondary-foreground: var(--wui-on-secondary-container);
+  --color-muted: var(--wui-surface-variant);
+  --color-muted-foreground: var(--wui-on-surface-variant);
+  --color-accent: var(--wui-primary-container);
+  --color-accent-foreground: var(--wui-on-primary-container);
+  --color-destructive: var(--wui-error);
+  --color-destructive-foreground: var(--wui-on-error);
+  --color-border: var(--wui-outline-variant);
+  --color-input: var(--wui-outline);
+  --color-ring: var(--wui-primary);
+
+  --color-surface: var(--wui-surface);
+  --color-surface-dim: var(--wui-surface-dim);
+  --color-surface-bright: var(--wui-surface-bright);
+  --color-surface-lowest: var(--wui-surface-container-lowest);
+  --color-surface-low: var(--wui-surface-container-low);
+  --color-surface-container: var(--wui-surface-container);
+  --color-surface-high: var(--wui-surface-container-high);
+  --color-surface-highest: var(--wui-surface-container-highest);
+  --color-on-surface: var(--wui-on-surface);
+  --color-on-surface-variant: var(--wui-on-surface-variant);
+  --color-surface-variant: var(--wui-surface-variant);
+  --color-outline: var(--wui-outline);
+  --color-outline-variant: var(--wui-outline-variant);
+  --color-primary-container: var(--wui-primary-container);
+  --color-on-primary-container: var(--wui-on-primary-container);
+  --color-secondary-container: var(--wui-secondary-container);
+  --color-on-secondary-container: var(--wui-on-secondary-container);
+  --color-tertiary: var(--wui-tertiary);
+  --color-on-tertiary: var(--wui-on-tertiary);
+  --color-tertiary-container: var(--wui-tertiary-container);
+  --color-success: var(--wui-success);
+  --color-on-success: var(--wui-on-success);
+  --color-success-container: var(--wui-success-container);
+  --color-on-success-container: var(--wui-on-success-container);
+  --color-warning: var(--wui-warning);
+  --color-on-warning: var(--wui-on-warning);
+  --color-warning-container: var(--wui-warning-container);
+  --color-on-warning-container: var(--wui-on-warning-container);
+  --color-error: var(--wui-error);
+  --color-on-error: var(--wui-on-error);
+  --color-error-container: var(--wui-error-container);
+  --color-on-error-container: var(--wui-on-error-container);
+  --color-inverse-surface: var(--wui-inverse-surface);
+  --color-inverse-on-surface: var(--wui-inverse-on-surface);
+  --color-inverse-primary: var(--wui-inverse-primary);
+  --color-scrim: var(--wui-scrim);
+  --color-shadow: var(--wui-shadow);
+
+  --radius-sm: var(--wui-radius-sm);
+  --radius-md: var(--wui-radius-md);
+  --radius-lg: var(--wui-radius-lg);
+  --radius-xl: var(--wui-radius-xl);
+  --radius-default: var(--wui-radius-default);
+
+  --text-display-lg: 40px;
+  --text-display-md: 34px;
+  --text-headline-lg: 24px;
+  --text-headline-md: 18px;
+  --text-title-lg: 15px;
+  --text-title-md: 14px;
+  --text-title-sm: 13px;
+  --text-body-lg: 15px;
+  --text-body-md: 13px;
+  --text-body-sm: 12px;
+
+  --spacing-gutter-xs: var(--wui-space-gutter-xs);
+  --spacing-gutter-sm: var(--wui-space-gutter-sm);
+  --spacing-gutter-md: var(--wui-space-gutter-md);
+  --spacing-gutter-lg: var(--wui-space-gutter-lg);
+  --spacing-gutter-xl: var(--wui-space-gutter-xl);
+  --spacing-section: var(--wui-space-section);
+}
+
+/* ---------------------------------------------------------------- typography */
+
+@utility text-display-lg {
+  font: var(--wui-typography-display-lg);
+  letter-spacing: var(--wui-typography-display-lg-tracking);
+}
+@utility text-display-md {
+  font: var(--wui-typography-display-md);
+  letter-spacing: var(--wui-typography-display-md-tracking);
+}
+@utility text-headline-lg {
+  font: var(--wui-typography-headline-lg);
+  letter-spacing: var(--wui-typography-headline-lg-tracking);
+}
+@utility text-headline-md {
+  font: var(--wui-typography-headline-md);
+  letter-spacing: var(--wui-typography-headline-md-tracking);
+}
+@utility text-title-lg {
+  font: var(--wui-typography-title-lg);
+  letter-spacing: var(--wui-typography-title-lg-tracking);
+}
+@utility text-title {
+  font: var(--wui-type-title);
+  letter-spacing: var(--wui-type-title-tracking);
+}
+@utility text-body {
+  font: var(--wui-type-body);
+  letter-spacing: var(--wui-type-body-tracking);
+}
+@utility text-label {
+  font: var(--wui-type-label);
+  letter-spacing: var(--wui-type-label-tracking);
+}
+@utility text-mono-sm {
+  font: var(--wui-typography-mono-sm);
+  letter-spacing: var(--wui-typography-mono-sm-tracking);
+  font-variant-numeric: tabular-nums;
+}
+@utility text-mono-md {
+  font: var(--wui-typography-mono-md);
+  letter-spacing: var(--wui-typography-mono-md-tracking);
+  font-variant-numeric: tabular-nums;
+}
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------ surfaces */
+
+/* Tier 2 — desktop chrome: dock, panel, window headers. */
+.wui-chrome {
+  background:
+    linear-gradient(var(--wui-chrome-tint, transparent), var(--wui-chrome-tint, transparent)),
+    color-mix(in srgb, var(--wui-surface-container-high) calc(var(--wui-chrome-alpha) * 100%), transparent);
+  -webkit-backdrop-filter: blur(var(--wui-blur-chrome)) saturate(var(--wui-saturate-chrome));
+  backdrop-filter: blur(var(--wui-blur-chrome)) saturate(var(--wui-saturate-chrome));
+  border: var(--wui-hairline) solid
+    color-mix(in srgb, var(--wui-outline-variant) 70%, transparent);
+  box-shadow: var(--wui-shadow-chrome);
+}
+
+/* Tier 3 — ephemeral overlays: launcher, menus, trays, modals. */
+.wui-glass {
+  background:
+    linear-gradient(var(--wui-chrome-tint, transparent), var(--wui-chrome-tint, transparent)),
+    color-mix(in srgb, var(--wui-surface-container-high) calc(var(--wui-overlay-alpha) * 100%), transparent);
+  -webkit-backdrop-filter: blur(var(--wui-blur-overlay)) saturate(var(--wui-saturate-overlay));
+  backdrop-filter: blur(var(--wui-blur-overlay)) saturate(var(--wui-saturate-overlay));
+  border: var(--wui-hairline) solid
+    color-mix(in srgb, var(--wui-outline-variant) 80%, transparent);
+  box-shadow: var(--wui-shadow-overlay);
+}
+
+/* Tier 1 — application interiors: crisp, near-opaque. */
+.wui-app-surface {
+  background: var(--wui-surface-container-lowest);
+  color: var(--wui-on-surface);
+}
+
+.wui-hairline {
+  border-color: color-mix(in srgb, var(--wui-outline-variant) 60%, transparent);
+}
+
+.wui-focus:focus-visible {
+  outline: var(--wui-focus-ring) solid var(--wui-primary);
+  outline-offset: 2px;
+}
+
+.wui-icon {
+  font-family: var(--wui-font-icons);
+  font-weight: normal;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+  flex: none;
+}
+
+.wui-icon[data-filled="true"] {
+  font-variation-settings:
+    "FILL" 1,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+}
+
+.wui-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--wui-outline) 45%, transparent) transparent;
+}
+.wui-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.wui-scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--wui-outline) 40%, transparent);
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: 9999px;
+}
+.wui-scroll::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--wui-outline) 65%, transparent);
+  background-clip: content-box;
+}
+
+/* --------------------------------------------------------------- motion */
+
+@keyframes wui-surface-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes wui-surface-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(2px) scale(0.99);
+  }
+}
+@keyframes wui-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+@keyframes wui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes wui-sheet-in-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes wui-sheet-out-right {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes wui-sheet-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes wui-sheet-out-left {
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes wui-sheet-in-bottom {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes wui-sheet-out-bottom {
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes wui-accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes wui-accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+.wui-enter {
+  animation: wui-surface-in var(--wui-duration-surface-enter) var(--wui-ease-surface-enter);
+}
+.wui-exit {
+  animation: wui-surface-out var(--wui-duration-surface-exit) var(--wui-ease-surface-exit);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wui-enter,
+  .wui-exit {
+    animation: none;
+  }
+  .wui-motion-safe {
+    transition: none !important;
+  }
+}
+
+/* Selection and caret color inside WUI scopes. */
+.wui-root {
+  font-family: var(--wui-font-sans);
+  color: var(--wui-on-surface);
+  -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
+}
+
+.wui-root ::selection {
+  background: color-mix(in srgb, var(--wui-primary) 35%, transparent);
+  color: var(--wui-on-surface);
+}
+
+@media (forced-colors: active) {
+  .wui-chrome,
+  .wui-glass {
+    border: 1px solid CanvasText;
+    backdrop-filter: none;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+}
+
+[data-contrast="high"] .wui-chrome,
+[data-contrast="high"] .wui-glass {
+  border-color: var(--wui-outline);
+  border-width: var(--wui-hairline);
+}
