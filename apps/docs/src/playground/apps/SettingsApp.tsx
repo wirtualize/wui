@@ -325,7 +325,9 @@ export function SettingsApp({ windowId }: DesktopAppProps) {
                         label: `Workspace ${workspace.name}`,
                         value: (
                           <span className="flex items-center gap-2">
-                            <span className="tabular">{count} windows</span>
+                            <span className="tabular">
+                              {count} {count === 1 ? "window" : "windows"}
+                            </span>
                             {workspace.tiling ? (
                               <Badge size="sm" variant="tertiary">
                                 Tiled
