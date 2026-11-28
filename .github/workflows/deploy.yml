@@ -31,6 +31,9 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build:tokens
       - run: pnpm validate
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm build:registry
+      - run: pnpm test:e2e
       - run: pnpm build
       - name: Check Pages availability
         id: pages
