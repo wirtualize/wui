@@ -21,7 +21,7 @@ export type {
 export { Desktop, WindowManager } from "./desktop"
 export type { DesktopProps } from "./desktop"
 
-export { Window, WindowControls, WindowFrame, WindowHeader } from "./window"
+export { Window, WindowControls, WindowFrame, WindowHeader, WindowMenu } from "./window"
 export type { WindowControlsProps, WindowFrameProps, WindowHeaderProps, WindowProps } from "./window"
 
 export { Dock, DockItem, Taskbar } from "./dock"

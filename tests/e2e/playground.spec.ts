@@ -74,6 +74,21 @@ test.describe("playground", () => {
     await page.keyboard.press("Escape")
   })
 
+  test("window menu exposes snapping and fullscreen", async ({ page }) => {
+    await page.locator('[data-slot="dock"]').getByRole("button", { name: /^Calculator/ }).click()
+    const window = page.getByRole("dialog", { name: "Calculator" })
+    await window.getByRole("button", { name: "Window menu" }).click()
+    await page.getByRole("menuitem", { name: "Snap to" }).hover()
+    await page.getByRole("menuitem", { name: "Left half" }).click()
+    await expect(window).toHaveAttribute("data-mode", "snapped")
+    await window.getByRole("button", { name: "Window menu" }).click()
+    await page.getByRole("menuitem", { name: "Enter fullscreen" }).click()
+    await expect(window).toHaveAttribute("data-mode", "fullscreen")
+    await window.getByRole("button", { name: "Window menu" }).click()
+    await page.getByRole("menuitem", { name: "Exit fullscreen" }).click()
+    await expect(window).toHaveAttribute("data-mode", "normal")
+  })
+
   test("task switcher is keyboard accessible", async ({ page }) => {
     await page.locator('[data-slot="dock"]').getByRole("button", { name: /^Settings/ }).click()
     await page.keyboard.press("Alt+/")

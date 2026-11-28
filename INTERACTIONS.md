@@ -2,6 +2,10 @@
 
 ## Window model
 
+Each window header exposes a visible action menu. Portaled menus and popovers
+bubble through the React tree; drag handling ignores pointers that start outside
+the header DOM so menu interactions are never captured as drags.
+
 Windows are `normal`, `minimized`, `maximized`, `snapped`, `tiled` or
 `fullscreen`. Each window retains `restoreGeometry` when entering a constrained
 mode. Dragging a constrained window restores its free geometry under the pointer
@@ -54,9 +58,9 @@ launcher and dismiss actions are allowed inside editable fields.
 | --- | --- | --- |
 | Launcher | `Mod+K`, `Alt+Space` | Dock launcher, panel search |
 | Close window | `Alt+Shift+Q` | Window close control |
-| Snap left/right | `Alt+[` / `Alt+]` | Window menu (planned visible snap menu) |
+| Snap left/right | `Alt+[` / `Alt+]` | Window menu → Snap to |
 | Maximize | `Alt+Enter` | Window max control / header double-click |
-| Fullscreen | `Alt+Shift+F` | Window menu |
+| Fullscreen | `Alt+Shift+F` | Window menu → Enter fullscreen |
 | Switch window | `Alt+/` | Dock, task switcher |
 | Workspaces | `Alt+1..9` | Workspace pills |
 

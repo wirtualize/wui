@@ -374,7 +374,7 @@ export const desktopDocs = [
       "Draggable, resizable window with unified header, focus/stacking, snapping, minimize/maximize/fullscreen and arbitrary React content.",
     category: "Desktop",
     status: "stable",
-    exports: ["Window", "WindowFrame", "WindowHeader", "WindowControls"],
+    exports: ["Window", "WindowFrame", "WindowHeader", "WindowControls", "WindowMenu"],
     importFrom: "@wirtualize/wui-desktop",
     examples: [
       {
@@ -394,9 +394,10 @@ export const desktopDocs = [
       "Windows use role=dialog with an accessible title; modal windows set aria-modal.",
       "Resize handles are pointer-only; provide window menu or keyboard alternatives for sizing.",
       "Inactive windows mute title text but maintain required contrast.",
+      "Every window action — snap zones, maximize, fullscreen, workspace moves and close — is available from the visible Window menu.",
     ],
     limitations: [
-      "The default resize handles are not focusable; keyboard resize is a roadmap item.",
+      "Resize handles are pointer-only; the Window menu covers snapping but not free keyboard resize yet.",
     ],
   }),
   doc({

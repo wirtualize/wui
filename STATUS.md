@@ -34,7 +34,7 @@ but not enabled.
   theme/density/effects switching, session restore and reset.
 - Production build: main chunk 370 kB (116 kB gzip); docs catalog, foundations,
   playground and desktop chunks lazy-loaded.
-- Tests: 217 unit/component tests (Vitest) passing; 23 Playwright checks passing
+- Tests: 217 unit/component tests (Vitest) passing; 24 Playwright checks passing
   including axe-core on five docs surfaces and the playground, keyboard-only
   flows, window drag, dock, workspaces, control center and task switcher.
 - Registry: shadcn-compatible manifests generated to `apps/docs/public/r/`;
@@ -78,8 +78,7 @@ but not enabled.
    the deploy workflow and verify the live site.
 2. Lead review of `artifacts/reference/*.png`; approve or amend provisional
    visual baselines and add the full 18-combination matrix to CI.
-3. Add visible snap-layout menu and shared-edge splitters between snapped
-   windows; focusable resize handles.
+3. Add shared-edge splitters between snapped windows; focusable resize handles.
 4. Add window hover previews in the dock and workspace overview.
 5. Establish the reference hardware and record committed performance baselines
    per `QUALITY.md`.

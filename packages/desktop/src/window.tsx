@@ -8,7 +8,21 @@ import {
   snapZoneGeometry,
   type ResizeEdge,
 } from "@wirtualize/wui-core"
-import { cn, Icon, IconButton, Skeleton } from "@wirtualize/wui"
+import {
+  cn,
+  Icon,
+  IconButton,
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuLabel,
+  MenuSeparator,
+  MenuSub,
+  MenuSubContent,
+  MenuSubTrigger,
+  MenuTrigger,
+  Skeleton,
+} from "@wirtualize/wui"
 import { useDesktop } from "./desktop-provider"
 
 export interface WindowControlsProps {
@@ -57,6 +71,90 @@ export function WindowControls({
   )
 }
 
+
+const SNAP_MENU: { zone: SnapZone; label: string; icon: string }[] = [
+  { zone: "left-half", label: "Left half", icon: "align_horizontal_left" },
+  { zone: "right-half", label: "Right half", icon: "align_horizontal_right" },
+  { zone: "top-half", label: "Top half", icon: "align_vertical_top" },
+  { zone: "bottom-half", label: "Bottom half", icon: "align_vertical_bottom" },
+  { zone: "left-two-thirds", label: "Left two thirds", icon: "width_wide" },
+  { zone: "right-two-thirds", label: "Right two thirds", icon: "width_wide" },
+  { zone: "left-third", label: "Left third", icon: "width_normal" },
+  { zone: "right-third", label: "Right third", icon: "width_normal" },
+  { zone: "top-left", label: "Top left", icon: "north_west" },
+  { zone: "top-right", label: "Top right", icon: "north_east" },
+  { zone: "bottom-left", label: "Bottom left", icon: "south_west" },
+  { zone: "bottom-right", label: "Bottom right", icon: "south_east" },
+]
+
+/** Visible window menu: every window action has a pointer-accessible path. */
+export function WindowMenu({ windowId, mode }: { windowId: string; mode: DesktopWindow["mode"] }) {
+  const { store, state } = useDesktop()
+  const desktopWindow = state.windows.find((candidate) => candidate.id === windowId)
+  const fullscreen = mode === "fullscreen"
+
+  return (
+    <Menu>
+      <MenuTrigger asChild>
+        <IconButton
+          icon="more_vert"
+          label="Window menu"
+          size="icon-sm"
+          className="rounded-[var(--wui-radius-sm)]"
+        />
+      </MenuTrigger>
+      <MenuContent align="end" className="w-60">
+        <MenuLabel>Window</MenuLabel>
+        <MenuItem icon="remove" onSelect={() => store.minimizeWindow(windowId)}>
+          Minimize
+        </MenuItem>
+        <MenuItem
+          icon={mode === "maximized" ? "close_full" : "open_in_full"}
+          onSelect={() => store.toggleMaximize(windowId)}
+        >
+          {mode === "maximized" ? "Restore window" : "Maximize"}
+        </MenuItem>
+        <MenuSub>
+          <MenuSubTrigger icon="grid_view">Snap to</MenuSubTrigger>
+          <MenuSubContent>
+            {SNAP_MENU.map((entry) => (
+              <MenuItem key={entry.zone} icon={entry.icon} onSelect={() => store.snapWindow(windowId, entry.zone)}>
+                {entry.label}
+              </MenuItem>
+            ))}
+          </MenuSubContent>
+        </MenuSub>
+        <MenuItem
+          icon={fullscreen ? "fullscreen_exit" : "fullscreen"}
+          shortcut="Alt+Shift+F"
+          onSelect={() => store.setFullscreen(windowId, !fullscreen)}
+        >
+          {fullscreen ? "Exit fullscreen" : "Enter fullscreen"}
+        </MenuItem>
+        <MenuSeparator />
+        <MenuSub>
+          <MenuSubTrigger icon="space_dashboard">Move to workspace</MenuSubTrigger>
+          <MenuSubContent>
+            {state.workspaces.map((workspace) => (
+              <MenuItem
+                key={workspace.id}
+                icon={desktopWindow?.workspaceId === workspace.id ? "check" : "tag"}
+                onSelect={() => store.moveToWorkspace(windowId, workspace.id)}
+              >
+                Workspace {workspace.name}
+              </MenuItem>
+            ))}
+          </MenuSubContent>
+        </MenuSub>
+        <MenuSeparator />
+        <MenuItem icon="close" danger onSelect={() => store.closeWindow(windowId)}>
+          Close window
+        </MenuItem>
+      </MenuContent>
+    </Menu>
+  )
+}
+
 export interface WindowHeaderProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, "onPointerDown"> {
   title: string
@@ -100,6 +198,7 @@ export function WindowHeader({
       <h2 className="min-w-0 flex-1 truncate text-title font-medium">{title}</h2>
       {children}
       {actions ? <div className="flex shrink-0 items-center gap-1">{actions}</div> : null}
+      {windowId ? <WindowMenu windowId={windowId} mode={mode ?? "normal"} /> : null}
       {showControls && windowId ? <WindowControls windowId={windowId} mode={mode} /> : null}
     </div>
   )
@@ -184,7 +283,10 @@ export function Window({
   const beginMove = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.button !== 0) return
     const target = event.target as HTMLElement
-    if (target.closest("[data-window-controls], button, input, [role='button']")) return
+    // Portaled menus/popovers bubble through the React tree; only drag when the
+    // pointer started inside the header DOM itself.
+    if (!event.currentTarget.contains(target)) return
+    if (target.closest("[data-window-controls], button, input, [role='button'], [role='menuitem']")) return
     store.focusWindow(desktopWindow.id)
     const canvas = canvasRect(event.currentTarget)
     if (!canvas) return

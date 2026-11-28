@@ -45,7 +45,8 @@ Directional milestones. Reorder only with technical evidence recorded in
 
 - [x] Headless store, multiple instances, persistence, snap zones, column tiling,
   workspaces, modal windows, task switcher, session restore.
-- [ ] Visible snap-layout menu and shared-edge splitters between snapped windows.
+- [x] Visible window menu with snap zones, fullscreen and workspace actions.
+- [ ] Shared-edge splitters between snapped windows.
 - [ ] Window hover previews in dock.
 - [ ] Workspace overview with animated transitions.
 - [ ] Focus restoration policy across workspace switches.
