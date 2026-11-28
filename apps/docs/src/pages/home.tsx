@@ -3,12 +3,8 @@ import {
   Badge,
   Button,
   Icon,
-  IconButton,
-  Separator,
-  Switch,
   type IconName,
 } from "@wirtualize/wui"
-import { useDocsAppearance } from "../lib/appearance"
 
 const MarketingDesktop = React.lazy(() => import("../components/marketing-desktop"))
 

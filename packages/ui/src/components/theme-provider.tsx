@@ -55,9 +55,14 @@ export function ThemeProvider({
   const [theme, setTheme] = React.useState<ThemePreference>(
     controlledTheme ?? parent?.theme ?? "system",
   )
-  const [density, setDensity] = React.useState<DensityMode>(
-    controlledDensity ?? parent?.density ?? "comfortable",
-  )
+  const [density, setDensity] = React.useState<DensityMode>(() => {
+    if (controlledDensity ?? parent?.density) return (controlledDensity ?? parent?.density) as DensityMode
+    // Coarse pointers automatically engage Touch density per DESIGN.md.
+    if (typeof window !== "undefined" && window.matchMedia?.("(pointer: coarse)").matches) {
+      return "touch"
+    }
+    return "comfortable"
+  })
   const [effects, setEffects] = React.useState<EffectsProfile>(
     controlledEffects ?? parent?.effects ?? "rich",
   )

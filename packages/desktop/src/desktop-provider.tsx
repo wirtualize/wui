@@ -15,7 +15,6 @@ import {
 } from "@wirtualize/wui-core"
 import {
   ThemeProvider,
-  useControllableState,
   type ContrastMode,
   type IconName,
   type ThemePreference,

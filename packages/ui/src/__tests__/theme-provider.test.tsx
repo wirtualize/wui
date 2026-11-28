@@ -47,6 +47,34 @@ describe("ThemeProvider", () => {
     expect(root).not.toHaveAttribute("data-contrast")
   })
 
+  it("engages Touch density automatically for coarse pointers", () => {
+    const matchMedia = vi.mocked(window.matchMedia)
+    const original = matchMedia.getMockImplementation()
+    matchMedia.mockImplementation(
+      (query: string) =>
+        ({
+          matches: query.includes("pointer: coarse"),
+          media: query,
+          onchange: null,
+          addListener: vi.fn(),
+          removeListener: vi.fn(),
+          addEventListener: vi.fn(),
+          removeEventListener: vi.fn(),
+          dispatchEvent: vi.fn(),
+        }) as unknown as MediaQueryList,
+    )
+    try {
+      const { container } = render(
+        <ThemeProvider>
+          <p>Content</p>
+        </ThemeProvider>,
+      )
+      expect(themeRoot(container)).toHaveAttribute("data-density", "touch")
+    } finally {
+      if (original) matchMedia.mockImplementation(original)
+    }
+  })
+
   it("omits the high-contrast attribute in normal mode", () => {
     const { container } = render(
       <ThemeProvider contrast="normal">

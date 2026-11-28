@@ -32,6 +32,7 @@ jobs:
         run: git diff --exit-code -- packages/ui/src/styles/tokens.generated.css packages/core/src/tokens.generated.ts
       - run: pnpm validate:tokens
       - run: pnpm validate:design
+      - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
 

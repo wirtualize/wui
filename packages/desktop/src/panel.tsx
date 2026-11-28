@@ -13,12 +13,10 @@ import {
   formatClock,
   formatDate,
   formatRelativeTime,
-  useWuiTheme,
 } from "@wirtualize/wui"
 import {
   useDesktop,
   useDesktopState,
-  type WallpaperVariant,
 } from "./desktop-provider"
 import { wallpaperVariants } from "./wallpaper"
 
@@ -330,7 +328,7 @@ export function SystemPanel({
   className,
   ...props
 }: SystemPanelProps) {
-  const { store, openApp, apps, appearance, setAppearance } = useDesktop()
+  const { store, openApp, apps } = useDesktop()
   const state = useDesktopState()
   const [now, setNow] = React.useState(() => new Date())
   const [mounted, setMounted] = React.useState(false)

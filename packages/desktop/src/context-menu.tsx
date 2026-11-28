@@ -9,7 +9,6 @@ import {
   ContextMenuSubContent,
   ContextMenuSubTrigger,
   ContextMenuTrigger,
-  Icon,
 } from "@wirtualize/wui"
 import { useDesktop, type WallpaperVariant } from "./desktop-provider"
 

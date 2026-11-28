@@ -32,7 +32,6 @@ import {
   ToolbarSeparator,
   TreeView,
   Badge,
-  Input,
   Separator,
   type FileItem,
   type TreeNode,

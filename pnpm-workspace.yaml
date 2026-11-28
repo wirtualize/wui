@@ -2,6 +2,10 @@ packages:
   - packages/*
   - apps/*
 
+minimumReleaseAgeExclude:
+  - "@eslint/config-array@0.23.7"
+  - eslint@10.16.0
+
 onlyBuiltDependencies:
   - esbuild
   - "@tailwindcss/oxide"

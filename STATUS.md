@@ -34,7 +34,7 @@ but not enabled.
   theme/density/effects switching, session restore and reset.
 - Production build: main chunk 370 kB (116 kB gzip); docs catalog, foundations,
   playground and desktop chunks lazy-loaded.
-- Tests: 217 unit/component tests (Vitest) passing; 26 Playwright checks passing
+- Tests: 218 unit/component tests (Vitest) passing; 28 Playwright checks passing
   including axe-core on five docs surfaces and the playground, keyboard-only
   flows, window drag, dock, workspaces, control center and task switcher.
 - Registry: shadcn-compatible manifests generated to `apps/docs/public/r/`;
