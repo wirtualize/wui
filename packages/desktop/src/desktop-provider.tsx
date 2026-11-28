@@ -74,6 +74,7 @@ export interface DesktopProviderProps {
   persistence?: DesktopPersistence
   keymap?: KeymapDefinition
   className?: string
+  style?: React.CSSProperties
   /** Set false to let the host own keyboard dispatch. */
   enableShortcuts?: boolean
   onShortcut?: (action: string, event: KeyboardEvent) => boolean | void
@@ -129,6 +130,7 @@ export function DesktopProvider({
   persistence,
   keymap,
   className,
+  style,
   enableShortcuts = true,
   onShortcut,
 }: DesktopProviderProps) {
@@ -275,14 +277,13 @@ export function DesktopProvider({
         effects={appearanceState.effects}
         contrast={appearanceState.contrast}
         className={className}
-        style={
-          {
-            "--wui-chrome-tint":
+        style={{
+          "--wui-chrome-tint":
               appearanceState.effects === "rich"
                 ? "var(--wui-primary-container)"
                 : "transparent",
-          } as React.CSSProperties
-        }
+          ...style,
+        } as React.CSSProperties}
       >
         {children}
       </ThemeProvider>

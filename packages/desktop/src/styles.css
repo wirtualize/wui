@@ -1,4 +1,5 @@
-@import "../../ui/src/styles.css";
+@import "../../ui/src/package-entry.css";
+@source "./**/*.{ts,tsx}";
 
 /* ---------------------------------------------------------------- wallpaper */
 

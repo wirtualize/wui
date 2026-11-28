@@ -16,7 +16,7 @@ export const SelectTrigger = React.forwardRef<
     ref={ref}
     data-slot="select-trigger"
     className={cn(
-      "wui-focus flex h-[var(--wui-control-h)] w-full items-center justify-between gap-2 rounded-[var(--wui-radius-default)] border border-outline bg-surface-lowest px-3 text-body text-on-surface",
+      "wui-focus flex h-[var(--wui-control-h)] w-full items-center justify-between gap-2 rounded-[var(--wui-radius-default)] border border-outline bg-surface-container-low px-3 text-body text-on-surface",
       "transition-[border-color] duration-[var(--wui-duration-state-change)] hover:border-on-surface-variant/70 data-[placeholder]:text-on-surface-variant",
       "disabled:cursor-not-allowed disabled:opacity-55 [&>span]:truncate",
       className,
@@ -189,7 +189,7 @@ export function Combobox({
           aria-controls={listId}
           aria-haspopup="listbox"
           className={cn(
-            "wui-focus flex h-[var(--wui-control-h)] w-full items-center justify-between gap-2 rounded-[var(--wui-radius-default)] border border-outline bg-surface-lowest px-3 text-body",
+            "wui-focus flex h-[var(--wui-control-h)] w-full items-center justify-between gap-2 rounded-[var(--wui-radius-default)] border border-outline bg-surface-container-low px-3 text-body",
             "transition-[border-color] duration-[var(--wui-duration-state-change)] hover:border-on-surface-variant/70",
             "disabled:cursor-not-allowed disabled:opacity-55",
             className,

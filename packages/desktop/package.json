@@ -4,8 +4,13 @@
   "description": "Optional desktop shell, window manager, dock and workspace layer for Wirtualize WUI.",
   "type": "module",
   "license": "MIT",
-  "sideEffects": ["**/*.css"],
-  "files": ["dist", "src"],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "src"
+  ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -27,6 +32,6 @@
     "react-dom": ">=18"
   },
   "scripts": {
-    "build": "vite build"
+    "build": "vite build && tsc -p tsconfig.build.json"
   }
 }

@@ -86,80 +86,91 @@ export const snapZoneGeometry = (zone: SnapZone, bounds: Bounds, gap: number): R
   const originX = bounds.x
   const originY = bounds.y
   switch (zone) {
-    case "left-half":
-      return { x: originX + gap, y: originY + gap, width: width / 2 - half, height: height - double }
-    case "right-half":
+    case "left-half": {
+      const zoneWidth = width / 2 - gap * 1.5
+      return { x: originX + gap, y: originY + gap, width: zoneWidth, height: height - double }
+    }
+    case "right-half": {
+      const zoneWidth = width / 2 - gap * 1.5
       return {
-        x: originX + width / 2 + half,
+        x: originX + width - gap - zoneWidth,
         y: originY + gap,
-        width: width / 2 - half,
+        width: zoneWidth,
         height: height - double,
       }
+    }
     case "top-half":
       return { x: originX + gap, y: originY + gap, width: width - double, height: height / 2 - half }
-    case "bottom-half":
+    case "bottom-half": {
+      const zoneHeight = height / 2 - gap * 1.5
       return {
         x: originX + gap,
-        y: originY + height / 2 + half,
+        y: originY + height - gap - zoneHeight,
         width: width - double,
-        height: height / 2 - half,
+        height: zoneHeight,
       }
-    case "left-two-thirds":
+    }
+    case "left-two-thirds": {
+      const zoneWidth = (width * 2) / 3 - gap * 1.5
+      return { x: originX + gap, y: originY + gap, width: zoneWidth, height: height - double }
+    }
+    case "right-two-thirds": {
+      const zoneWidth = (width * 2) / 3 - gap * 1.5
       return {
-        x: originX + gap,
+        x: originX + width - gap - zoneWidth,
         y: originY + gap,
-        width: (width * 2) / 3 - half,
+        width: zoneWidth,
         height: height - double,
       }
-    case "right-two-thirds":
+    }
+    case "left-third": {
+      const zoneWidth = width / 3 - gap * 1.5
+      return { x: originX + gap, y: originY + gap, width: zoneWidth, height: height - double }
+    }
+    case "right-third": {
+      const zoneWidth = width / 3 - gap * 1.5
       return {
-        x: originX + width / 3 + half,
+        x: originX + width - gap - zoneWidth,
         y: originY + gap,
-        width: (width * 2) / 3 - half,
+        width: zoneWidth,
         height: height - double,
       }
-    case "left-third":
+    }
+    case "top-left": {
+      const zoneWidth = width / 2 - gap * 1.5
+      const zoneHeight = height / 2 - gap * 1.5
+      return { x: originX + gap, y: originY + gap, width: zoneWidth, height: zoneHeight }
+    }
+    case "top-right": {
+      const zoneWidth = width / 2 - gap * 1.5
+      const zoneHeight = height / 2 - gap * 1.5
+      return {
+        x: originX + width - gap - zoneWidth,
+        y: originY + gap,
+        width: zoneWidth,
+        height: zoneHeight,
+      }
+    }
+    case "bottom-left": {
+      const zoneWidth = width / 2 - gap * 1.5
+      const zoneHeight = height / 2 - gap * 1.5
       return {
         x: originX + gap,
-        y: originY + gap,
-        width: width / 3 - half,
-        height: height - double,
+        y: originY + height - gap - zoneHeight,
+        width: zoneWidth,
+        height: zoneHeight,
       }
-    case "right-third":
+    }
+    case "bottom-right": {
+      const zoneWidth = width / 2 - gap * 1.5
+      const zoneHeight = height / 2 - gap * 1.5
       return {
-        x: originX + (width * 2) / 3 + half,
-        y: originY + gap,
-        width: width / 3 - half,
-        height: height - double,
+        x: originX + width - gap - zoneWidth,
+        y: originY + height - gap - zoneHeight,
+        width: zoneWidth,
+        height: zoneHeight,
       }
-    case "top-left":
-      return {
-        x: originX + gap,
-        y: originY + gap,
-        width: width / 2 - half,
-        height: height / 2 - half,
-      }
-    case "top-right":
-      return {
-        x: originX + width / 2 + half,
-        y: originY + gap,
-        width: width / 2 - half,
-        height: height / 2 - half,
-      }
-    case "bottom-left":
-      return {
-        x: originX + gap,
-        y: originY + height / 2 + half,
-        width: width / 2 - half,
-        height: height / 2 - half,
-      }
-    case "bottom-right":
-      return {
-        x: originX + width / 2 + half,
-        y: originY + height / 2 + half,
-        width: width / 2 - half,
-        height: height / 2 - half,
-      }
+    }
     case "maximize":
       return { x: originX + gap, y: originY + gap, width: width - double, height: height - double }
   }

@@ -51,24 +51,37 @@ export function ThemeProvider({
   children,
   ...props
 }: ThemeProviderProps) {
-  const [theme, setTheme] = React.useState<ThemePreference>(controlledTheme ?? "system")
-  const [density, setDensity] = React.useState<DensityMode>(controlledDensity ?? "comfortable")
-  const [effects, setEffects] = React.useState<EffectsProfile>(controlledEffects ?? "rich")
-  const [contrast, setContrast] = React.useState<ContrastMode>(controlledContrast ?? "normal")
+  const parent = React.useContext(ThemeContext)
+  const [theme, setTheme] = React.useState<ThemePreference>(
+    controlledTheme ?? parent?.theme ?? "system",
+  )
+  const [density, setDensity] = React.useState<DensityMode>(
+    controlledDensity ?? parent?.density ?? "comfortable",
+  )
+  const [effects, setEffects] = React.useState<EffectsProfile>(
+    controlledEffects ?? parent?.effects ?? "rich",
+  )
+  const [contrast, setContrast] = React.useState<ContrastMode>(
+    controlledContrast ?? parent?.contrast ?? "normal",
+  )
   const [systemTheme, setSystemTheme] = React.useState<ThemeName>(getSystemTheme)
 
   React.useEffect(() => {
     if (controlledTheme !== undefined) setTheme(controlledTheme)
-  }, [controlledTheme])
+    else if (parent) setTheme(parent.theme)
+  }, [controlledTheme, parent])
   React.useEffect(() => {
     if (controlledDensity !== undefined) setDensity(controlledDensity)
-  }, [controlledDensity])
+    else if (parent) setDensity(parent.density)
+  }, [controlledDensity, parent])
   React.useEffect(() => {
     if (controlledEffects !== undefined) setEffects(controlledEffects)
-  }, [controlledEffects])
+    else if (parent) setEffects(parent.effects)
+  }, [controlledEffects, parent])
   React.useEffect(() => {
     if (controlledContrast !== undefined) setContrast(controlledContrast)
-  }, [controlledContrast])
+    else if (parent) setContrast(parent.contrast)
+  }, [controlledContrast, parent])
 
   React.useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return
@@ -78,7 +91,8 @@ export function ThemeProvider({
     return () => query.removeEventListener("change", listener)
   }, [])
 
-  const resolvedTheme: ThemeName = theme === "system" ? systemTheme : theme
+  const resolvedTheme: ThemeName =
+    theme === "system" ? (parent?.resolvedTheme ?? systemTheme) : theme
 
   React.useEffect(() => {
     if (!applyToDocument || typeof document === "undefined") return

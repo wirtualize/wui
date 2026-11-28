@@ -70,13 +70,19 @@ const fontDeclarations = Object.entries(source.font)
   .join("\n")
 
 const dimensionDeclarations = Object.entries(source.dimension)
-  .flatMap(([group, tokens]) =>
-    Object.entries(tokens).map(([name, token]) => {
-      if (token.$value && typeof token.$value === "object") return ""
-      return `  ${cssVar(group === "space" ? `space-${name}` : `${group}-${name}`)}: ${px(token.$value)};`
-    }),
-  )
-  .filter(Boolean)
+  .flatMap(([group, tokens]) => {
+    if (group === "density") return []
+    // A dimension group can itself be a token, e.g. dimension.hairline.
+    if (tokens.$value !== undefined && typeof tokens.$value === "number") {
+      return [`  ${cssVar(group)}: ${px(tokens.$value)};`]
+    }
+    return Object.entries(tokens)
+      .filter(([, token]) => token && typeof token.$value === "number")
+      .map(([name, token]) => {
+        const prefix = group === "space" ? `space-${name}` : `${group}-${name}`
+        return `  ${cssVar(prefix)}: ${px(token.$value)};`
+      })
+  })
   .join("\n")
 
 const motionDeclarations = [

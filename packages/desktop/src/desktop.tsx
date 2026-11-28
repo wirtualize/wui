@@ -64,6 +64,8 @@ export interface DesktopProps extends Omit<DesktopProviderProps, "children"> {
   panelProps?: SystemPanelProps
   dockProps?: DockProps
   canvasClassName?: string
+  /** Focus the desktop root on mount so scoped shortcuts work immediately. */
+  autoFocus?: boolean
   children?: React.ReactNode
 }
 
@@ -80,6 +82,7 @@ export function Desktop({
   panelProps,
   dockProps,
   canvasClassName,
+  autoFocus = false,
   children,
   className,
   ...providerProps
@@ -95,6 +98,7 @@ export function Desktop({
         panelProps={panelProps}
         dockProps={dockProps}
         canvasClassName={canvasClassName}
+        autoFocus={autoFocus}
       >
         {children}
       </DesktopSurface>
@@ -111,6 +115,8 @@ interface DesktopSurfaceProps {
   panelProps?: SystemPanelProps
   dockProps?: DockProps
   canvasClassName?: string
+  /** Focus the desktop root on mount so scoped shortcuts work immediately. */
+  autoFocus?: boolean
   children?: React.ReactNode
 }
 
@@ -123,6 +129,7 @@ function DesktopSurface({
   panelProps,
   dockProps,
   canvasClassName,
+  autoFocus,
   children,
 }: DesktopSurfaceProps) {
   const { store, appearance, shortcuts, enableShortcuts, onShortcut } = useDesktop()
@@ -131,6 +138,10 @@ function DesktopSurface({
   const rootRef = React.useRef<HTMLDivElement>(null)
   const canvasRef = React.useRef<HTMLDivElement>(null)
   const activeWorkspace = state.workspaces.find((workspace) => workspace.id === state.activeWorkspaceId)
+
+  React.useEffect(() => {
+    if (autoFocus) rootRef.current?.focus({ preventScroll: true })
+  }, [autoFocus])
 
   // Measure the usable workspace area (below the panel, above the dock) and
   // keep the headless store's bounds in sync. This drives snapping and tiling.

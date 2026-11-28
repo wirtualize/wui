@@ -360,7 +360,7 @@ export function SystemPanel({
             <button
               type="button"
               className="wui-focus flex h-6 max-w-40 items-center gap-1.5 rounded-[var(--wui-radius-sm)] px-1.5 text-label font-medium text-on-surface hover:bg-surface-container"
-              aria-label="Application menu"
+              aria-label={`Application menu: ${activeApp?.name ?? appName ?? "WUI"}`}
             >
               <Icon name={activeApp?.icon ?? appIcon ?? "grid_view"} size={16} filled />
               <span className="truncate">{activeApp?.name ?? appName ?? "WUI"}</span>
@@ -400,7 +400,7 @@ export function SystemPanel({
           trigger={
             <button
               type="button"
-              aria-label="Open notifications"
+              aria-label={`Notifications and calendar, ${mounted ? formatClock(now) : ""} ${mounted ? formatDate(now) : ""}`}
               className="wui-focus flex h-6 items-center gap-2 rounded-[var(--wui-radius-sm)] px-2 text-[12px] font-medium text-on-surface hover:bg-surface-container"
             >
               <span className="tabular">{mounted ? formatClock(now) : "--:--"}</span>

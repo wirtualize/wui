@@ -106,6 +106,8 @@ export const matchesBinding = (
   if (Boolean(binding.ctrl) !== event.ctrlKey && !binding.mod) return false
   if (Boolean(binding.alt) !== event.altKey) return false
   if (Boolean(binding.shift) !== event.shiftKey) return false
+  if (!binding.meta && !binding.mod && event.metaKey) return false
+  if (binding.mod && platform !== "mac" && event.metaKey) return false
   if (binding.meta !== undefined && Boolean(binding.meta) !== event.metaKey && !binding.mod) {
     return false
   }

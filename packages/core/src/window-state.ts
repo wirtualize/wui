@@ -205,8 +205,6 @@ export class DesktopStore {
               ...restore,
               x,
               y,
-              width: window.mode === "maximized" ? restore.width : window.geometry.width,
-              height: window.mode === "maximized" ? restore.height : window.geometry.height,
             },
           }
         }
@@ -364,13 +362,18 @@ export class DesktopStore {
         state.activeWorkspaceId === workspaceId
           ? workspaces[workspaces.length - 1]!.id
           : state.activeWorkspaceId
+      const windows = state.windows.filter(
+        (window) => window.workspaceId !== workspaceId || window.mode === "fullscreen",
+      )
+      const focusedWindowId = windows.some((window) => window.id === state.focusedWindowId)
+        ? state.focusedWindowId
+        : topmostWindow(windows, activeWorkspaceId)?.id ?? null
       return {
         ...state,
         workspaces,
         activeWorkspaceId,
-        windows: state.windows.filter(
-          (window) => window.workspaceId !== workspaceId || window.mode === "fullscreen",
-        ),
+        focusedWindowId,
+        windows,
       }
     })
   }

@@ -67,7 +67,6 @@ export function CommandPalette({
     if (open) {
       setQuery("")
       setActive(0)
-      window.setTimeout(() => inputRef.current?.focus(), 0)
     }
   }, [open])
 
@@ -126,6 +125,10 @@ export function CommandPalette({
             "data-[state=closed]:animate-[wui-surface-out_var(--wui-duration-surface-exit)_var(--wui-ease-surface-exit)]",
           )}
           onKeyDown={onKeyDown}
+          onOpenAutoFocus={(event) => {
+            event.preventDefault()
+            inputRef.current?.focus()
+          }}
         >
           <DialogPrimitive.Title className="sr-only">{label}</DialogPrimitive.Title>
           <div className="flex h-13 items-center gap-3 border-b border-outline-variant/60 px-4">

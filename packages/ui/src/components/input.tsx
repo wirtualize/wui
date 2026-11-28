@@ -11,7 +11,7 @@ export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttribute
       type={type}
       data-slot="input"
       className={cn(
-        "wui-focus h-[var(--wui-control-h)] w-full rounded-[var(--wui-radius-default)] border border-outline bg-surface-lowest px-3 text-body text-on-surface",
+        "wui-focus h-[var(--wui-control-h)] w-full rounded-[var(--wui-radius-default)] border border-outline bg-surface-container-low px-3 text-body text-on-surface",
         "placeholder:text-on-surface-variant/80",
         "transition-[border-color,box-shadow,background-color] duration-[var(--wui-duration-state-change)]",
         "hover:border-on-surface-variant/70 focus-visible:border-primary",
@@ -34,7 +34,7 @@ export const Textarea = React.forwardRef<
     ref={ref}
     data-slot="textarea"
     className={cn(
-      "wui-focus wui-scroll min-h-20 w-full resize-y rounded-[var(--wui-radius-default)] border border-outline bg-surface-lowest px-3 py-2 text-body text-on-surface",
+      "wui-focus wui-scroll min-h-20 w-full resize-y rounded-[var(--wui-radius-default)] border border-outline bg-surface-container-low px-3 py-2 text-body text-on-surface",
       "placeholder:text-on-surface-variant/80 transition-[border-color,box-shadow] duration-[var(--wui-duration-state-change)]",
       "hover:border-on-surface-variant/70 focus-visible:border-primary",
       "disabled:cursor-not-allowed disabled:opacity-55",
@@ -57,7 +57,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
     <div
       data-slot="search-input"
       className={cn(
-        "group relative flex h-[var(--wui-control-h)] items-center rounded-[var(--wui-radius-default)] border border-outline bg-surface-lowest",
+        "group relative flex h-[var(--wui-control-h)] items-center rounded-[var(--wui-radius-default)] border border-outline bg-surface-container-low",
         "transition-[border-color,box-shadow] duration-[var(--wui-duration-state-change)] focus-within:border-primary",
         containerClassName,
       )}

@@ -20,7 +20,7 @@ export const buttonVariants = cva(
         secondary:
           "rounded-[var(--wui-radius-default)] bg-secondary-container text-on-secondary-container hover:bg-secondary-container/80",
         outline:
-          "rounded-[var(--wui-radius-default)] border border-outline bg-surface-lowest text-on-surface hover:bg-surface-container",
+          "rounded-[var(--wui-radius-default)] border border-outline bg-surface-container-low text-on-surface hover:bg-surface-container",
         ghost:
           "rounded-[var(--wui-radius-default)] text-on-surface-variant hover:bg-surface-container hover:text-on-surface",
         subtle:
@@ -58,9 +58,20 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     { className, variant, size, asChild = false, icon, iconRight, loading, children, ...props },
     ref,
   ) => {
-    const Component = asChild ? Slot.Root : "button"
+    if (asChild) {
+      return (
+        <Slot.Root
+          ref={ref}
+          data-slot="button"
+          className={cn(buttonVariants({ variant, size }), className)}
+          {...props}
+        >
+          {children}
+        </Slot.Root>
+      )
+    }
     return (
-      <Component
+      <button
         ref={ref}
         data-slot="button"
         data-loading={loading ? "true" : undefined}
@@ -78,7 +89,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ) : null}
         {children}
         {iconRight ? <Icon name={iconRight} size={16} /> : null}
-      </Component>
+      </button>
     )
   },
 )

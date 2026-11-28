@@ -20,6 +20,14 @@
   --color-popover-foreground: var(--wui-on-surface);
   --color-primary: var(--wui-primary);
   --color-primary-foreground: var(--wui-on-primary);
+  --color-on-primary: var(--wui-on-primary);
+  --color-on-secondary: var(--wui-on-secondary);
+  --color-on-tertiary: var(--wui-on-tertiary);
+  --color-on-tertiary-container: var(--wui-on-tertiary-container);
+  --color-on-error: var(--wui-on-error);
+  --color-on-success: var(--wui-on-success);
+  --color-on-warning: var(--wui-on-warning);
+  --color-on-background: var(--wui-on-background);
   --color-secondary: var(--wui-secondary-container);
   --color-secondary-foreground: var(--wui-on-secondary-container);
   --color-muted: var(--wui-surface-variant);
@@ -36,6 +44,10 @@
   --color-surface-dim: var(--wui-surface-dim);
   --color-surface-bright: var(--wui-surface-bright);
   --color-surface-lowest: var(--wui-surface-container-lowest);
+  --color-surface-container-lowest: var(--wui-surface-container-lowest);
+  --color-surface-container-low: var(--wui-surface-container-low);
+  --color-surface-container-high: var(--wui-surface-container-high);
+  --color-surface-container-highest: var(--wui-surface-container-highest);
   --color-surface-low: var(--wui-surface-container-low);
   --color-surface-container: var(--wui-surface-container);
   --color-surface-high: var(--wui-surface-container-high);
@@ -50,7 +62,6 @@
   --color-secondary-container: var(--wui-secondary-container);
   --color-on-secondary-container: var(--wui-on-secondary-container);
   --color-tertiary: var(--wui-tertiary);
-  --color-on-tertiary: var(--wui-on-tertiary);
   --color-tertiary-container: var(--wui-tertiary-container);
   --color-success: var(--wui-success);
   --color-on-success: var(--wui-on-success);
@@ -97,49 +108,49 @@
 
 /* ---------------------------------------------------------------- typography */
 
-@utility text-display-lg {
+.text-display-lg {
   font: var(--wui-typography-display-lg);
   letter-spacing: var(--wui-typography-display-lg-tracking);
 }
-@utility text-display-md {
+.text-display-md {
   font: var(--wui-typography-display-md);
   letter-spacing: var(--wui-typography-display-md-tracking);
 }
-@utility text-headline-lg {
+.text-headline-lg {
   font: var(--wui-typography-headline-lg);
   letter-spacing: var(--wui-typography-headline-lg-tracking);
 }
-@utility text-headline-md {
+.text-headline-md {
   font: var(--wui-typography-headline-md);
   letter-spacing: var(--wui-typography-headline-md-tracking);
 }
-@utility text-title-lg {
+.text-title-lg {
   font: var(--wui-typography-title-lg);
   letter-spacing: var(--wui-typography-title-lg-tracking);
 }
-@utility text-title {
+.text-title {
   font: var(--wui-type-title);
   letter-spacing: var(--wui-type-title-tracking);
 }
-@utility text-body {
+.text-body {
   font: var(--wui-type-body);
   letter-spacing: var(--wui-type-body-tracking);
 }
-@utility text-label {
+.text-label {
   font: var(--wui-type-label);
   letter-spacing: var(--wui-type-label-tracking);
 }
-@utility text-mono-sm {
+.text-mono-sm {
   font: var(--wui-typography-mono-sm);
   letter-spacing: var(--wui-typography-mono-sm-tracking);
   font-variant-numeric: tabular-nums;
 }
-@utility text-mono-md {
+.text-mono-md {
   font: var(--wui-typography-mono-md);
   letter-spacing: var(--wui-typography-mono-md-tracking);
   font-variant-numeric: tabular-nums;
 }
-@utility tabular {
+.tabular {
   font-variant-numeric: tabular-nums;
 }
 
@@ -148,7 +159,18 @@
 /* Tier 2 — desktop chrome: dock, panel, window headers. */
 .wui-chrome {
   background:
-    linear-gradient(var(--wui-chrome-tint, transparent), var(--wui-chrome-tint, transparent)),
+    linear-gradient(
+      color-mix(
+        in srgb,
+        var(--wui-chrome-tint, transparent) calc(var(--wui-chrome-tint-opacity) * 100%),
+        transparent
+      ),
+      color-mix(
+        in srgb,
+        var(--wui-chrome-tint, transparent) calc(var(--wui-chrome-tint-opacity) * 100%),
+        transparent
+      )
+    ),
     color-mix(in srgb, var(--wui-surface-container-high) calc(var(--wui-chrome-alpha) * 100%), transparent);
   -webkit-backdrop-filter: blur(var(--wui-blur-chrome)) saturate(var(--wui-saturate-chrome));
   backdrop-filter: blur(var(--wui-blur-chrome)) saturate(var(--wui-saturate-chrome));
@@ -160,7 +182,18 @@
 /* Tier 3 — ephemeral overlays: launcher, menus, trays, modals. */
 .wui-glass {
   background:
-    linear-gradient(var(--wui-chrome-tint, transparent), var(--wui-chrome-tint, transparent)),
+    linear-gradient(
+      color-mix(
+        in srgb,
+        var(--wui-chrome-tint, transparent) calc(var(--wui-chrome-tint-opacity) * 100%),
+        transparent
+      ),
+      color-mix(
+        in srgb,
+        var(--wui-chrome-tint, transparent) calc(var(--wui-chrome-tint-opacity) * 100%),
+        transparent
+      )
+    ),
     color-mix(in srgb, var(--wui-surface-container-high) calc(var(--wui-overlay-alpha) * 100%), transparent);
   -webkit-backdrop-filter: blur(var(--wui-blur-overlay)) saturate(var(--wui-saturate-overlay));
   backdrop-filter: blur(var(--wui-blur-overlay)) saturate(var(--wui-saturate-overlay));
@@ -205,6 +238,14 @@
     "GRAD" 0,
     "opsz" 24;
   flex: none;
+}
+
+[data-density="compact"] .wui-icon:not([data-filled="true"]) {
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 500,
+    "GRAD" 0,
+    "opsz" 24;
 }
 
 .wui-icon[data-filled="true"] {

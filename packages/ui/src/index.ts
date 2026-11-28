@@ -1,4 +1,4 @@
-import "./styles.css"
+import "./package-entry.css"
 
 export { cn } from "./lib/cn"
 export { Icon, type IconName, type IconProps, type IconSource } from "./lib/icon"
@@ -77,6 +77,19 @@ export {
   ContextMenuSubContent,
   ContextMenuSubTrigger,
   ContextMenuTrigger,
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuPortal,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
   Menu,
   MenuCheckboxItem,
   MenuContent,
@@ -224,3 +237,5 @@ export type {
   TerminalLineKind,
   TerminalViewProps,
 } from "./components/search-results"
+
+export type { DensityMode, EffectsProfile, ThemeName } from "@wirtualize/wui-core"

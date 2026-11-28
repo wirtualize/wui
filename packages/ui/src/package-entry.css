@@ -1,0 +1,11 @@
+@layer theme, base, components, utilities;
+
+/*
+ * Package CSS entry. Includes the Tailwind theme + utilities layers but not
+ * preflight, so consumers keep ownership of their document reset. Source
+ * scanning is limited to WUI packages.
+ */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@source "./**/*.{ts,tsx}";
+@import "./styles.css";

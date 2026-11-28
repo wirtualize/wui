@@ -220,3 +220,18 @@ ContextMenuLabel.displayName = "ContextMenuLabel"
 export const ContextMenuSub = ContextMenuPrimitive.Sub
 export const ContextMenuSubTrigger = MenuSubTrigger
 export const ContextMenuSubContent = MenuSubContent
+
+// shadcn-compatible aliases
+export const DropdownMenu = DropdownMenuPrimitive.Root
+export const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger
+export const DropdownMenuGroup = DropdownMenuPrimitive.Group
+export const DropdownMenuPortal = DropdownMenuPrimitive.Portal
+export const DropdownMenuContent = MenuContent
+export const DropdownMenuItem = MenuItem
+export const DropdownMenuCheckboxItem = MenuCheckboxItem
+export const DropdownMenuRadioItem = MenuRadioItem
+export const DropdownMenuLabel = MenuLabel
+export const DropdownMenuSeparator = MenuSeparator
+export const DropdownMenuSub = DropdownMenuPrimitive.Sub
+export const DropdownMenuSubTrigger = MenuSubTrigger
+export const DropdownMenuSubContent = MenuSubContent
