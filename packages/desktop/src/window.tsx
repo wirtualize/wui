@@ -211,6 +211,22 @@ interface GestureState {
   zone: SnapZone | null
 }
 
+/** Keep application trees from re-rendering on every drag frame. */
+const WindowContent = React.memo(function WindowContent({ children }: { children: React.ReactNode }) {
+  return (
+    <React.Suspense
+      fallback={
+        <div className="flex flex-col gap-2 p-4">
+          <Skeleton className="h-6 w-40" />
+          <Skeleton className="h-32 w-full" />
+        </div>
+      }
+    >
+      {children}
+    </React.Suspense>
+  )
+})
+
 export interface WindowProps extends React.HTMLAttributes<HTMLDivElement> {
   window: DesktopWindow
   appName?: string
@@ -431,6 +447,7 @@ export function Window({
         data-mode={desktopWindow.mode}
         data-minimizing={minimized ? "true" : "false"}
         data-entering={entering ? "true" : "false"}
+        inert={minimized || undefined}
         className={cn("wui-window", className)}
         style={
           {
@@ -440,7 +457,6 @@ export function Window({
             zIndex: desktopWindow.zIndex,
             "--wui-window-x": `${rect.x}px`,
             "--wui-window-y": `${rect.y}px`,
-            visibility: minimized ? "hidden" : undefined,
             ...style,
           } as React.CSSProperties
         }
@@ -465,20 +481,13 @@ export function Window({
           />
         )}
         <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
-          <React.Suspense
-            fallback={
-              <div className="flex flex-col gap-2 p-4">
-                <Skeleton className="h-6 w-40" />
-                <Skeleton className="h-32 w-full" />
-              </div>
-            }
-          >
+          <WindowContent>
             {children ?? appContent ?? (
               <div className="grid size-full place-items-center p-6 text-center text-body text-on-surface-variant">
                 {appName ? `${appName} has no content.` : "This window is empty."}
               </div>
             )}
-          </React.Suspense>
+          </WindowContent>
         </div>
         {resizable
           ? RESIZE_EDGES.map((edge) => (

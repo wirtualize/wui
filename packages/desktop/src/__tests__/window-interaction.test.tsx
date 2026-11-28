@@ -78,7 +78,7 @@ describe("window controls", () => {
     await user.click(within(files).getByRole("button", { name: "Minimize window" }))
 
     expect(files).toHaveAttribute("data-mode", "minimized")
-    expect(files).toHaveStyle({ visibility: "hidden" })
+    expect(files).toHaveAttribute("inert")
 
     await user.click(screen.getByRole("button", { name: "Restore Files" }))
     expect(files).toHaveAttribute("data-mode", "normal")

@@ -23,6 +23,7 @@
     "validate:design": "node scripts/validate-design.mjs",
     "validate": "pnpm validate:tokens && pnpm validate:design && pnpm typecheck && pnpm test",
     "screenshots": "node scripts/capture-reference.mjs",
+    "bench": "node bench/interaction-bench.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint ."

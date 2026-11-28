@@ -32,7 +32,7 @@ pnpm build          # packages + registry + static docs
 ### Use the components
 
 ```tsx
-import { Button, Input, Dialog, DialogContent, DialogTitle } from "@wirtualize/wui"
+import { Button, Input, ThemeProvider } from "@wirtualize/wui"
 import "@wirtualize/wui/styles.css"
 
 export function Example() {
@@ -83,6 +83,7 @@ by being imported.
 | `apps/docs` | Documentation, component catalog and interactive playground |
 | `tokens/` | Canonical DTCG token source |
 | `scripts/` | Token generation, design validation, registry, screenshots |
+| `bench/` | Reproducible interaction benchmark harness and provisional results |
 
 ## Design system
 

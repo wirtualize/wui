@@ -74,6 +74,15 @@ test.describe("playground", () => {
     await page.keyboard.press("Escape")
   })
 
+  test("launcher reopens after keyboard dismissal", async ({ page }) => {
+    await page.keyboard.press("Control+k")
+    await expect(page.getByRole("combobox").first()).toBeVisible()
+    await page.keyboard.press("Escape")
+    await expect(page.getByRole("combobox")).toHaveCount(0)
+    await page.keyboard.press("Control+k")
+    await expect(page.getByRole("combobox").first()).toBeVisible()
+  })
+
   test("window menu exposes snapping and fullscreen", async ({ page }) => {
     await page.locator('[data-slot="dock"]').getByRole("button", { name: /^Calculator/ }).click()
     const window = page.getByRole("dialog", { name: "Calculator" })

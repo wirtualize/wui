@@ -1,0 +1,68 @@
+{
+  "kind": "provisional",
+  "warning": "Headless Chromium, software rendering, no GPU acceleration. Not a hardware-accelerated baseline and not directly comparable to a desktop run.",
+  "capturedAt": "2026-11-28T13:05:36.820Z",
+  "environment": {
+    "baseUrl": "http://127.0.0.1:4176/wui",
+    "browser": "159.0.8154.6",
+    "viewport": "1440x900",
+    "deviceScaleFactor": 1,
+    "refreshRateTarget": "60 Hz",
+    "theme": "dark",
+    "density": "comfortable",
+    "effects": "performance",
+    "os": "linux 7.0.0-44-generic",
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz",
+    "totalMemoryBytes": 16156471296,
+    "node": "v24.22.2"
+  },
+  "scenarios": {
+    "drag": {
+      "1": {
+        "samples": 186,
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "droppedFrames": 43,
+        "droppedProportion": 0.231
+      },
+      "5": {
+        "samples": 180,
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 50.1,
+        "droppedFrames": 37,
+        "droppedProportion": 0.206
+      },
+      "20": {
+        "samples": 139,
+        "median": 16.7,
+        "p95": 50,
+        "p99": 149.95,
+        "droppedFrames": 80,
+        "droppedProportion": 0.576
+      }
+    },
+    "launcher": {
+      "samples": 10,
+      "median": 33.8,
+      "p95": 50.4,
+      "values": [
+        37.2,
+        50.4,
+        26.8,
+        30.7,
+        24.3,
+        34.9,
+        22.3,
+        42.2,
+        33.8,
+        30
+      ]
+    }
+  },
+  "method": {
+    "drag": "Real Playwright pointer drag over the focused window header for 3s with requestAnimationFrame sampling; p95/p99 frame intervals and >16.7ms frame proportion.",
+    "launcher": "In-page mutation timestamp from Control+K keydown to the launcher combobox appearing; 10 trials, first actionable render (not entrance animation completion)."
+  }
+}

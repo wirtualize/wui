@@ -143,6 +143,17 @@ function DesktopSurface({
     if (autoFocus) rootRef.current?.focus({ preventScroll: true })
   }, [autoFocus])
 
+  const launcherWasOpen = React.useRef(false)
+  React.useEffect(() => {
+    if (launcherWasOpen.current && !state.launcherOpen) {
+      // Dialog focus restoration has no trigger when the launcher was opened
+      // from a shortcut. Run after Radix restores focus so desktop shortcuts
+      // remain alive.
+      requestAnimationFrame(() => rootRef.current?.focus({ preventScroll: true }))
+    }
+    launcherWasOpen.current = state.launcherOpen
+  }, [state.launcherOpen])
+
   // Measure the usable workspace area (below the panel, above the dock) and
   // keep the headless store's bounds in sync. This drives snapping and tiling.
   React.useEffect(() => {
