@@ -2,6 +2,10 @@
 
 # Wirtualize WUI
 
+[![CI](https://github.com/wirtualize/wui/actions/workflows/ci.yml/badge.svg)](https://github.com/wirtualize/wui/actions/workflows/ci.yml)
+[![Deploy documentation](https://github.com/wirtualize/wui/actions/workflows/deploy.yml/badge.svg)](https://github.com/wirtualize/wui/actions/workflows/deploy.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 **Desktop-grade React components and an optional window manager for the web.**
 
 WUI blends the warmth of UmbrelOS, the precision of Linear, the speed of
