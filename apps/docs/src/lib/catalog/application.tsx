@@ -21,6 +21,7 @@ import {
   SettingsGroup,
   SettingsLayout,
   SettingsPage,
+  ThemeProvider,
   SettingsRow,
   Sidebar,
   SidebarSection,
@@ -992,6 +993,56 @@ export const applicationDocs = [
     accessibility: [
       "With name, the tile exposes role=img and an accessible label.",
       "Without name it is decorative and must sit beside a visible label.",
+    ],
+  }),
+  doc({
+    slug: "theme-provider",
+    title: "ThemeProvider",
+    description:
+      "Scoped theme surface for light/dark, density, effects and contrast. Multiple providers can coexist without touching the document.",
+    category: "Application",
+    status: "stable",
+    exports: ["ThemeProvider", "useWuiTheme", "usePrefersReducedMotion"],
+    examples: [
+      {
+        title: "Scoped themes side by side",
+        description: "Both panels use the same components; only the scoped theme attributes differ.",
+        code: `<ThemeProvider theme="dark" density="compact">\n  <Panel />\n</ThemeProvider>\n<ThemeProvider theme="light" effects="performance">\n  <Panel />\n</ThemeProvider>`,
+        Demo: function ThemeProviderDemo() {
+          return (
+            <div className="grid w-full max-w-2xl gap-2 sm:grid-cols-2">
+              <ThemeProvider theme="dark" density="compact" className="rounded-[var(--wui-radius-md)] border border-outline-variant/60 p-3">
+                <p className="pb-2 text-label text-on-surface-variant">Dark · compact</p>
+                <div className="flex flex-wrap gap-1.5">
+                  <Button size="sm">Primary</Button>
+                  <Button size="sm" variant="outline">Outline</Button>
+                  <Badge variant="success" dot>Running</Badge>
+                </div>
+              </ThemeProvider>
+              <ThemeProvider theme="light" effects="performance" className="rounded-[var(--wui-radius-md)] border border-outline-variant/60 p-3">
+                <p className="pb-2 text-label text-on-surface-variant">Light · performance</p>
+                <div className="flex flex-wrap gap-1.5">
+                  <Button size="sm">Primary</Button>
+                  <Button size="sm" variant="outline">Outline</Button>
+                  <Badge variant="success" dot>Running</Badge>
+                </div>
+              </ThemeProvider>
+            </div>
+          )
+        },
+      },
+    ],
+    props: [
+      { name: "theme", type: '"light" | "dark" | "system"', default: '"system"', description: "Theme preference; system follows the parent or OS." },
+      { name: "density", type: '"compact" | "comfortable" | "touch"', default: '"comfortable"', description: "Density profile. Coarse pointers default to touch." },
+      { name: "effects", type: '"rich" | "balanced" | "performance"', default: '"rich"', description: "Visual-effects profile." },
+      { name: "contrast", type: '"normal" | "high"', default: '"normal"', description: "High-contrast override." },
+      { name: "applyToDocument", type: "boolean", default: "false", description: "Mirror attributes onto html for portal/full-page consumers." },
+    ],
+    accessibility: [
+      "Theme attributes are applied to a scoped wrapper; the library never resets the document or installs global styles.",
+      "Nested providers inherit the parent theme, density, effects and contrast until overridden.",
+      "useWuiTheme throws when used outside a provider, making missing scopes explicit.",
     ],
   }),
 ]
