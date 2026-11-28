@@ -68,6 +68,8 @@ export function CodeBlock({
         </button>
       </div>
       <pre
+        tabIndex={0}
+        aria-label={filename ? `Code sample: ${filename}` : "Code sample"}
         className={cn(
           "wui-scroll overflow-x-auto p-3 text-mono-md text-on-surface",
           compact ? "max-h-64" : "",

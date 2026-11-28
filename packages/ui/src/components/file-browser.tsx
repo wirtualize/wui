@@ -77,7 +77,7 @@ export function FileBrowser({
   return (
     <div
       data-slot="file-browser"
-      className={cn("flex h-full min-h-0 flex-col bg-surface-container-lowest", className)}
+      className={cn("@container flex h-full min-h-0 flex-col bg-surface-container-lowest", className)}
       {...props}
     >
       <div className="flex flex-wrap items-center gap-2 border-b border-outline-variant/60 px-2 py-1.5">

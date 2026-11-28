@@ -79,7 +79,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
           type="button"
           onClick={onClear}
           aria-label="Clear search"
-          className="wui-focus mr-1.5 grid size-6 place-items-center rounded-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
+          className="wui-focus mr-1.5 grid size-7 place-items-center rounded-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
         >
           <Icon name="close" size={14} />
         </button>

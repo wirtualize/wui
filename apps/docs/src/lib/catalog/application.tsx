@@ -946,7 +946,8 @@ export const applicationDocs = [
       { name: "activeId / onActiveChange / onSelect", type: "string / callbacks", description: "Selection and activation." },
     ],
     accessibility: [
-      "Uses listbox/option semantics; the owner supplies aria-activedescendant when composing a combobox.",
+      "Renders labeled groups of native buttons inside a keyboard-navigable list; the active result exposes aria-current.",
+      "Arrow keys move focus between results; Enter or Space activates the focused result.",
       "Highlighting is visual; result titles remain plain text to assistive technology.",
     ],
   }),

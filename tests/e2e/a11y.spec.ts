@@ -41,3 +41,31 @@ test("axe: playground shell", async ({ page }) => {
       .join("\n"),
   ).toEqual([])
 })
+
+test("axe: every documented component page", async ({ page }) => {
+  test.setTimeout(300_000)
+  await page.goto("/docs/components")
+  await page.waitForSelector('a[href*="/docs/components/"]')
+  const slugs = await page.evaluate(() =>
+    [...new Set(
+      [...document.querySelectorAll<HTMLAnchorElement>('a[href*="/docs/components/"]')].map(
+        (anchor) => anchor.getAttribute("href")?.split("/").pop() ?? "",
+      ),
+    )].filter(Boolean),
+  )
+  expect(slugs.length).toBeGreaterThan(40)
+  const failures: string[] = []
+  for (const slug of slugs) {
+    await page.goto(`/docs/components/${slug}`)
+    await page.waitForLoadState("networkidle")
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze()
+    for (const violation of results.violations) {
+      failures.push(
+        `${slug}: ${violation.id} → ${violation.nodes.slice(0, 3).map((node) => node.target.join(" ")).join(" | ")}`,
+      )
+    }
+  }
+  expect(failures, failures.join("\n")).toEqual([])
+})

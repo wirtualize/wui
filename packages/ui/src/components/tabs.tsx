@@ -132,7 +132,10 @@ export const ScrollArea = React.forwardRef<
     className={cn("relative overflow-hidden", className)}
     {...props}
   >
-    <ScrollAreaPrimitive.Viewport className={cn("size-full rounded-[inherit]", viewportClassName)}>
+    <ScrollAreaPrimitive.Viewport
+      tabIndex={0}
+      className={cn("size-full rounded-[inherit] outline-none focus-visible:outline-2 focus-visible:outline-primary", viewportClassName)}
+    >
       {children}
     </ScrollAreaPrimitive.Viewport>
     {orientation !== "horizontal" ? <ScrollBar orientation="vertical" /> : null}

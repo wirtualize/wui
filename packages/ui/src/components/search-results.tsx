@@ -61,15 +61,26 @@ export function SearchResults({
     return [...map.entries()]
   }, [ranked])
 
-  const listId = React.useId()
-  const flat = ranked.map((entry) => entry.item)
+  const listRef = React.useRef<HTMLDivElement>(null)
+
+  const moveFocus = (event: React.KeyboardEvent, direction: 1 | -1) => {
+    const buttons = [...(listRef.current?.querySelectorAll<HTMLButtonElement>("button[data-result]") ?? [])]
+    const index = buttons.findIndex((button) => button === document.activeElement)
+    if (index === -1) return
+    event.preventDefault()
+    const next = buttons[(index + direction + buttons.length) % buttons.length]
+    next?.focus()
+  }
 
   return (
     <div
-      role="listbox"
-      id={listId}
+      ref={listRef}
       aria-label={label}
       className={cn("flex flex-col gap-2", className)}
+      onKeyDown={(event) => {
+        if (event.key === "ArrowDown") moveFocus(event, 1)
+        if (event.key === "ArrowUp") moveFocus(event, -1)
+      }}
       {...props}
     >
       {ranked.length === 0 ? (
@@ -82,45 +93,45 @@ export function SearchResults({
         groups.map(([category, entries]) => (
           <section key={category} aria-label={category} className="flex flex-col gap-0.5">
             <h3 className="px-2 py-1 text-label font-medium text-on-surface-variant">{category}</h3>
-            {entries.map(({ item, match }) => {
-              const active = item.id === activeId
-              return (
-                <div
-                  key={item.id}
-                  role="option"
-                  aria-selected={active}
-                  tabIndex={active ? 0 : -1}
-                  onClick={() => {
-                    onActiveChange?.(item.id)
-                    onSelect?.(item.id)
-                  }}
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter") {
-                      event.preventDefault()
-                      onSelect?.(item.id)
-                    }
-                  }}
-                  className={cn(
-                    "wui-focus flex min-h-[var(--wui-row-h)] cursor-default items-center gap-3 rounded-[var(--wui-radius-sm)] px-2.5",
-                    active
-                      ? "bg-primary-container text-on-primary-container"
-                      : "text-on-surface hover:bg-surface-container/70",
-                  )}
-                >
-                  {item.icon ? <Icon name={item.icon} size={18} className="shrink-0" /> : null}
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-body">
-                      <Highlighted text={item.title} indices={match.indices} />
-                    </span>
-                    {item.description ? (
-                      <span className="block truncate text-body-sm opacity-70">{item.description}</span>
-                    ) : null}
-                  </span>
-                  {item.meta}
-                  {item.shortcut ? <Kbd>{item.shortcut}</Kbd> : null}
-                </div>
-              )
-            })}
+            <ul className="flex flex-col gap-0.5">
+              {entries.map(({ item, match }) => {
+                const active = item.id === activeId
+                return (
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      data-result
+                      aria-current={active ? "true" : undefined}
+                      onClick={() => {
+                        onActiveChange?.(item.id)
+                        onSelect?.(item.id)
+                      }}
+                      onFocus={() => onActiveChange?.(item.id)}
+                      className={cn(
+                        "wui-focus flex min-h-[var(--wui-row-h)] w-full cursor-default items-center gap-3 rounded-[var(--wui-radius-sm)] px-2.5 text-left",
+                        active
+                          ? "bg-primary-container text-on-primary-container"
+                          : "text-on-surface hover:bg-surface-container/70",
+                      )}
+                    >
+                      {item.icon ? <Icon name={item.icon} size={18} className="shrink-0" /> : null}
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-body">
+                          <Highlighted text={item.title} indices={match.indices} />
+                        </span>
+                        {item.description ? (
+                          <span className={cn("block truncate text-body-sm", active ? "text-on-primary-container/90" : "text-on-surface-variant")}>
+                            {item.description}
+                          </span>
+                        ) : null}
+                      </span>
+                      {item.meta}
+                      {item.shortcut ? <Kbd>{item.shortcut}</Kbd> : null}
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
           </section>
         ))
       )}

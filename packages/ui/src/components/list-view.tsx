@@ -131,11 +131,15 @@ export const ListView = React.forwardRef<HTMLDivElement, ListViewProps>(
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-body">{item.title}</span>
                   {item.subtitle ? (
-                    <span className="block truncate text-body-sm opacity-70">{item.subtitle}</span>
+                    <span className={cn("block truncate text-body-sm", selected ? "text-on-primary-container/90" : "text-on-surface-variant")}>
+                      {item.subtitle}
+                    </span>
                   ) : null}
                 </span>
                 {item.meta ? (
-                  <span className="shrink-0 text-body-sm text-on-surface-variant tabular">{item.meta}</span>
+                  <span className={cn("shrink-0 text-body-sm tabular", selected ? "text-on-primary-container/90" : "text-on-surface-variant")}>
+                    {item.meta}
+                  </span>
                 ) : null}
                 {item.trailing}
               </div>

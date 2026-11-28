@@ -110,7 +110,11 @@ export const Slider = React.forwardRef<
     <SliderPrimitive.Track className="relative h-1.5 w-full grow overflow-hidden rounded-full bg-surface-variant">
       <SliderPrimitive.Range className="absolute h-full bg-primary" />
     </SliderPrimitive.Track>
-    <SliderPrimitive.Thumb className="wui-focus block size-4 rounded-full border-2 border-primary bg-surface-lowest shadow-sm transition-transform duration-100 hover:scale-110 focus-visible:scale-110 disabled:pointer-events-none disabled:opacity-55" />
+    <SliderPrimitive.Thumb
+      aria-label={props["aria-label"]}
+      aria-labelledby={props["aria-labelledby"]}
+      className="wui-focus block size-4 rounded-full border-2 border-primary bg-surface-container-low shadow-sm transition-transform duration-100 hover:scale-110 focus-visible:scale-110 disabled:pointer-events-none disabled:opacity-55"
+    />
   </SliderPrimitive.Root>
 ))
 Slider.displayName = "Slider"
